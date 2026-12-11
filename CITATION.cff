@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or experimental setup, please cite the repository as below."
+title: "Online Cue-Reliability Learning for Context-Ranked Motor-Imagery Displays"
+type: software
+authors:
+  - family-names: "K"
+    given-names: "Anand"
+    affiliation: "Saveetha Engineering College, Chennai"
+  - family-names: "S"
+    given-names: "Charukesh"
+    affiliation: "Saveetha Engineering College, Chennai"
+  - family-names: "B"
+    given-names: "Surya Prakash"
+    affiliation: "Saveetha Engineering College, Chennai"
+  - family-names: "Ganesh"
+    given-names: "N. S. Gowri"
+    affiliation: "Saveetha Engineering College, Chennai"
+  - family-names: "Muthuvel"
+    given-names: "P."
+    affiliation: "Saveetha Engineering College, Chennai"
+license: MIT
+date-released: "2026-12-11"

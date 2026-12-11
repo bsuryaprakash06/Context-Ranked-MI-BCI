@@ -1,0 +1,13 @@
+mne
+moabb
+pyriemann
+braindecode
+torch
+scikit-learn
+scipy
+numpy
+pandas
+matplotlib
+pooch
+tqdm
+pytest
