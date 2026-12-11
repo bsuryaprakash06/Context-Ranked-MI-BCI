@@ -1,0 +1,50 @@
+{
+  "n_dev_subjects": 32,
+  "dev_tuning_elapsed_s": 292.22,
+  "cue_names": [
+    "room",
+    "time_of_day",
+    "device_states",
+    "activity",
+    "light",
+    "temperature",
+    "last_command"
+  ],
+  "population_prior_reliabilities": [
+    0.3650867486312792,
+    0.3663941556263745,
+    0.6174337537155968,
+    0.2510170602089539,
+    0.38021038212724845,
+    0.30436333685490924,
+    0.2822929001842859
+  ],
+  "selected_alpha": 0.25,
+  "selected_learning_rate": 0.12,
+  "budget": 25,
+  "menu_size": 12,
+  "n_episodes": 120,
+  "cold_start_dev_ablation": [
+    {
+      "use_population_prior": true,
+      "early15_mean_presses": 14.775625,
+      "full120_mean_presses": 14.290338541666666
+    },
+    {
+      "use_population_prior": false,
+      "early15_mean_presses": 14.790833333333332,
+      "full120_mean_presses": 14.309713541666667
+    }
+  ],
+  "best_grid_row": {
+    "alpha": 0.25,
+    "learning_rate": 0.12,
+    "mean_presses_capped": 13.91224609375,
+    "mean_completion_rate": 0.6011979166666667,
+    "mean_wrong_executions": 2.6115104166666665,
+    "press_stationary_heterogeneous": 14.290338541666666,
+    "press_abrupt_drift": 13.913515625,
+    "press_misleading_cues": 14.664583333333333,
+    "press_uniform_cues": 12.780546874999999
+  }
+}
