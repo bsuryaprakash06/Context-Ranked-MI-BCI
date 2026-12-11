@@ -1,0 +1,38 @@
+# Virtual environments & caches
+.venv/
+.matplotlib_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Raw downloaded EEG datasets (re-downloadable via MNE)
+data/
+mne_data/
+
+# Earlier research workspace & temporary folders
+earlier_docs/
+research_workspace/
+research_gaps/
+
+# Downloaded binaries (keep wrapper/version pin files tracked, ignore binaries)
+tools/*.exe
+tools/*.zip
+tools/*.tar.gz
+
+# LaTeX auxiliary build files
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+
+# Cached intermediate arrays & downloaded third-party reference PDFs/fulltexts
+*.npz
+results/step_c_dev_cache/
+results/step_c_dev_cross_cache/
+results/step_e_test_cache/
+results/literature_sources/pdfs/
+results/literature_sources/texts/
