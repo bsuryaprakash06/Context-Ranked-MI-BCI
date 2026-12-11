@@ -1,0 +1,80 @@
+# Online Cue-Reliability Learning for Context-Ranked Motor-Imagery Displays
+
+Reproducible codebase and IEEE-style conference manuscript studying online per-cue reliability learning for smart-home motor-imagery (MI) displays, evaluated using empirical out-of-fold EEGMMIDB decoder confusion matrices and simulated household environments.
+
+## Authors & Affiliation
+Anand K, Charukesh S, Surya Prakash B, Dr. N. S. Gowri Ganesh, Dr. P. Muthuvel  
+Saveetha Engineering College, Chennai, India
+
+## Dataset License & Attribution (PhysioNet EEGMMIDB)
+This repository does **not** redistribute EEG files or `.npz` caches. Raw EEG recordings are fetched locally via MNE from the **PhysioNet EEG Motor Movement/Imagery Database (`eegmmidb` v1.0.0)**, distributed under the **Open Data Commons Attribution License v1.0 (ODC-By 1.0)** (<https://physionet.org/content/eegmmidb/1.0.0/>). Users reproducing this study must follow ODC-By 1.0 attribution by citing Schalk et al. (2004, *IEEE Trans. Biomed. Eng.* `51(6):1034-1043`) and Goldberger et al. (2000, *Circulation* `101(23):e215-e220`).
+
+Code in this repository is released under the [MIT License](LICENSE). See [CITATION.cff](CITATION.cff) for software citation metadata and [STATUS.md](STATUS.md) for what was measured empirically versus simulated.
+
+## What Is Excluded From Version Control (`.gitignore`)
+- Raw EEG recordings and MNE downloads (`data/`, `mne_data/`).
+- Intermediate `.npz` arrays and subject-level decoder caches (`*.npz`, `results/step_c_dev_cache/`, `results/step_c_dev_cross_cache/`, `results/step_e_test_cache/`).
+- Downloaded `Tectonic` binaries (`tools/*.exe`, `tools/*.zip`, `tools/*.tar.gz`; only `tools/tectonic-version.txt` is tracked).
+- Third-party downloaded article PDFs/full texts and overlap check folders (`earlier_docs/`, `research_workspace/`, `research_gaps/`, `results/literature_sources/pdfs/`, `results/literature_sources/texts/`).
+
+## Setup & Pinned Tools
+
+### 1. Python Environment (Pinned Dependencies)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements-lock.txt
+```
+
+### 2. Pinned LaTeX Compiler (`Tectonic 0.17.0` in `tools/`)
+Check `tools/tectonic-version.txt`, then download and extract the pinned Windows binary into `tools/`:
+```powershell
+New-Item -ItemType Directory -Force -Path tools | Out-Null
+Invoke-WebRequest -Uri "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-pc-windows-msvc.zip" -OutFile "tools\tectonic-0.17.0-x86_64-pc-windows-msvc.zip"
+.\.venv\Scripts\python.exe -c "import zipfile; zipfile.ZipFile('tools/tectonic-0.17.0-x86_64-pc-windows-msvc.zip').extractall('tools')"
+.\tools\tectonic.exe --version
+```
+
+## Full Reproduction Pipeline
+
+```powershell
+# 0. Unit tests (data audit, splits, decoders, cross-subject smoke, context engine & display)
+.\.venv\Scripts\pytest.exe tests\
+
+# 1. Step B: Download PhysioNet EEGMMIDB (runs 4,6,8,10,12,14) & audit N=109 -> N=105
+.\.venv\Scripts\python.exe scripts\00_download_eegmmidb.py
+.\.venv\Scripts\python.exe scripts\01_audit_dataset.py
+
+# 2. Step C: Benchmark candidate decoders on Dev set ONLY (N_dev=32) & lock winner
+.\.venv\Scripts\python.exe scripts\02_benchmark_dev_decoders.py
+.\.venv\Scripts\python.exe scripts\02b_benchmark_dev_cross_subject.py --eegnet-group-folds 8 --eegnet-threads 8
+.\.venv\Scripts\python.exe scripts\02c_finalize_step_c.py
+
+# 3. Step D: Verify literature DOIs/metadata & optionally fetch OA full texts locally
+.\.venv\Scripts\python.exe scripts\03_fetch_and_verify_literature.py
+.\.venv\Scripts\python.exe scripts\03b_extract_oa_fulltexts.py
+
+# 4. Step E: Tune & freeze Dev parameters, then evaluate Held-Out Test (N_test=73) ONCE
+.\.venv\Scripts\python.exe scripts\04_step_e_dev_tune.py
+.\.venv\Scripts\python.exe scripts\05_step_e_extract_test_decoder.py
+.\.venv\Scripts\python.exe scripts\06_step_e_run_test_eval.py
+.\.venv\Scripts\python.exe scripts\07_step_e_write_report.py
+.\.venv\Scripts\python.exe scripts\07b_compute_subject_wins.py
+
+# 5. Steps F-H: Generate figures, compile 6-page IEEEtran PDF, verify numbers & n-gram overlap
+.\.venv\Scripts\python.exe scripts\08_generate_figures.py
+.\tools\tectonic.exe paper\main.tex
+.\.venv\Scripts\python.exe scripts\09_verify_paper.py
+```
+
+## Reproducing Every Paper Table and Figure Directly
+
+| Paper Element | Command(s) Required (Assuming Cached Outputs or Steps 1--4 Above) | Source Artifact(s) in `results/` & `paper/figures/` |
+| :--- | :--- | :--- |
+| **Table I** (Closest Prior Work) | `.\.venv\Scripts\python.exe scripts\03_fetch_and_verify_literature.py` | `related_work.md`, `results/literature_sources/verified_sources.json` |
+| **Table II** (Held-Out Scenarios, $N=73$) | `scripts\06_step_e_run_test_eval.py` then `scripts\07b_compute_subject_wins.py` | `results/step_e_test_summary.json`, `results/step_e_subject_win_counts.csv` |
+| **Fig. 1** (Architecture & Display Mock-Up) | `.\.venv\Scripts\python.exe scripts\08_generate_figures.py` | `paper/figures/fig1_architecture_mockup.{pdf,png}` |
+| **Fig. 2** (Dev Selection & Test Confusion) | `scripts\02_benchmark_dev_decoders.py`, `02b`, `05`, then `scripts\08_generate_figures.py` | `results/step_c_dev_*.json`, `results/step_e_test_decoder_summary.json`, `fig2_decoder_benchmark.{pdf,png}` |
+| **Fig. 3** (Presses vs. Decoder Accuracy) | `scripts\06_step_e_run_test_eval.py`, then `scripts\08_generate_figures.py` | `results/step_e_test_per_subject.csv`, `results/step_e_synthetic_accuracy_sweep.csv`, `fig3_presses_vs_accuracy.{pdf,png}` |
+| **Fig. 4** (Scenarios & Learning Curves) | `scripts\06_step_e_run_test_eval.py`, then `scripts\08_generate_figures.py` | `results/step_e_test_summary.json`, `results/step_e_test_learning_curves.csv`, `fig4_scenarios_learning_curves.{pdf,png}` |
+| **Fig. 5** (Simulator Sensitivity Sweeps) | `scripts\06_step_e_run_test_eval.py`, then `scripts\08_generate_figures.py` | `results/step_e_sensitivity_sweeps.csv`, `fig5_sensitivity_sweeps.{pdf,png}` |
+| **PDF + Verification Audit** | `.\tools\tectonic.exe paper\main.tex` & `.\.venv\Scripts\python.exe scripts\09_verify_paper.py` | `paper/main.pdf`, `results/step_h_paper_verification.json` |
