@@ -1,0 +1,14 @@
+{
+  "locked_regime": "within_subject_loro",
+  "locked_decoder": "RiemTS+LR",
+  "riem_c": 0.05,
+  "dev_4class_accuracy_mean": 0.39618055555555554,
+  "dev_4class_brier_cal": 0.7179516842141156,
+  "dev_4class_brier_skill_cal": 0.042731087714512644,
+  "frozen_dev_temperatures": {
+    "4class": 2.323858414878142,
+    "lr_2class": 1.188219697114463,
+    "ff_2class": 0.8082065364217889
+  },
+  "selection_note": "Locked strictly from development-set selection results (N_dev = 32)."
+}
