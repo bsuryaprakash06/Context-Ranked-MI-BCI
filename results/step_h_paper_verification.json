@@ -1,0 +1,132 @@
+{
+  "number_checks_total": 143,
+  "number_checks_passed": 143,
+  "number_checks_failed": 0,
+  "missing": [],
+  "unmatched_decimals_in_tex": [],
+  "ngram_n": 8,
+  "ngram_files_checked": 24,
+  "ngram_max_overlap": 0,
+  "ngram_details": [
+    {
+      "file": "results\\literature_sources\\texts\\adaptive_erp2017.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\adaptive_erp2017_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\barachant_pyriemann_zenodo.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\cariello2023_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\chevallier2024_moabb.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\chevallier2024_moabb_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\douglas2025_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\fatima2013_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\gramfort2013_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\higger2017_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\jayaram2018_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\kosmyna2016_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\lawhern2018.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\lawhern2018_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\muraoka2024.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\muraoka2024_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\pedregosa2011_sklearn.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\schirrmeister2017_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\zanini2018_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "research_workspace\\extracted_content\\doi_eeb7764b9593.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "research_workspace\\extracted_content\\title_8a95d2d63577.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "research_workspace\\extracted_content\\title_ecbf8aec8fe2.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "research_workspace\\extracted_content\\title_f36fe699c228.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "research_workspace\\extracted_content\\title_f46d10e2fbd9.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    }
+  ]
+}
