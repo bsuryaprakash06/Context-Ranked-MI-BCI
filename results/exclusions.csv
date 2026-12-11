@@ -1,0 +1,5 @@
+subject_id,subject_code,reasons,sfreqs,dur_min_sec,dur_max_sec,cue_min_sec,cue_max_sec,n_left_4s,n_right_4s,n_fists_4s,n_feet_4s
+88,S088,unexpected_sfreq=[128.0],128.0,124.0,124.0,5.125,5.125,29,28,29,28
+92,S092,unexpected_sfreq=[128.0],128.0,124.0,124.0,5.125,5.125,27,30,30,27
+100,S100,unexpected_sfreq=[128.0],128.0,123.0,123.0,5.1,5.125,18,18,18,18
+104,S104,short_cue_duration=['R08(min=2.975s)'],160.0,106.0,123.0,2.975,4.1,21,21,22,23
