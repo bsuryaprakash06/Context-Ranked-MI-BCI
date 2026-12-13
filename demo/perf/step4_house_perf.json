@@ -1,0 +1,293 @@
+{
+  "step": "4_minimap_devices_and_mi_panel",
+  "hardware_baseline": "Intel Core i5-1335U / Iris Xe iGPU (Windows, Edge, 1920x1080)",
+  "power_telemetry": {
+    "powercfg_active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "windows_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "windows_overlay_mode": "Best performance",
+    "power_line_status": "Online",
+    "battery_pct": 98
+  },
+  "stop_rule_visible_walk_p95_ms": 25.0,
+  "assets_and_bake": {
+    "step": "3b_full_house_6_rooms",
+    "blender_version": "5.1.0",
+    "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+    "floor_area_net_m2": 185.6,
+    "texture_tiers": {
+      "main_surfaces_px": 1024,
+      "small_props_px": 512,
+      "lightmaps_px": 1024,
+      "glb_image_format": "JPEG (quality 84; KTX2 skipped)"
+    },
+    "bake_samples": 40,
+    "bake_seconds": {
+      "bedroom_1_day": 48.59,
+      "bedroom_1_night": 31.69,
+      "living_room_day": 57.31,
+      "living_room_night": 31.83,
+      "kitchen_day": 39.83,
+      "kitchen_night": 27.25,
+      "hallway_day": 38.5,
+      "hallway_night": 27.49,
+      "bathroom_day": 40.89,
+      "bathroom_night": 30.49,
+      "bedroom_2_day": 45.76,
+      "bedroom_2_night": 31.68,
+      "total": 451.31
+    },
+    "glb_sizes_bytes": {
+      "bedroom_1": 2997500,
+      "living_room": 3004976,
+      "kitchen": 1311324,
+      "hallway": 2967336,
+      "bathroom": 375880,
+      "bedroom_2": 2991292,
+      "shared_exterior": 20976,
+      "avatar": 128908
+    },
+    "lightmaps_total_bytes": 6956124,
+    "hdri_bytes": 1533412,
+    "total_glbs_bytes": 13798192,
+    "total_house_assets_bytes": 22287728,
+    "budget_limit_bytes": 83886080,
+    "merged_node_counts": {
+      "bedroom_1": 40,
+      "living_room": 43,
+      "kitchen": 38,
+      "hallway": 33,
+      "bathroom": 22,
+      "bedroom_2": 37,
+      "exterior": 19
+    }
+  },
+  "runs": {
+    "balanced_headless": {
+      "label": "Balanced (Default) Step 4 - Headless",
+      "headless": true,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2293.6,
+        "threeInitMs": 2080,
+        "compileAsyncMs": 1089
+      },
+      "stationary": {
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 17,
+        "p99Ms": 17.3,
+        "maxMs": 17.3,
+        "framesOver25MsCount": 0,
+        "samples": 98
+      },
+      "sustainedWalkWithMiPanel10s": {
+        "durationS": 10.82,
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 16.9,
+        "p99Ms": 17.2,
+        "maxMs": 17.3,
+        "samples": 650,
+        "triangles": 19608,
+        "calls": 145,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "pressesSentInFlight": 9,
+        "panelOpenTicks": 9,
+        "framesOver25MsCount": 0,
+        "framesOver25MsTransitionCount": 0,
+        "framesOver25MsRandomCount": 0,
+        "framesOver25MsEvents": []
+      }
+    },
+    "balanced_visible": {
+      "label": "Balanced (Default) Step 4 - Visible Window (MI Panel + Async Presses)",
+      "headless": false,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2671.6,
+        "threeInitMs": 2346,
+        "compileAsyncMs": 1130
+      },
+      "stationary": {
+        "fps": 59.38,
+        "avgMs": 16.84,
+        "p95Ms": 17,
+        "p99Ms": 33.5,
+        "maxMs": 33.5,
+        "framesOver25MsCount": 1,
+        "samples": 96
+      },
+      "sustainedWalkWithMiPanel10s": {
+        "durationS": 10.8,
+        "fps": 58.15,
+        "avgMs": 17.2,
+        "p95Ms": 17.1,
+        "p99Ms": 33.3,
+        "maxMs": 33.7,
+        "samples": 628,
+        "triangles": 19548,
+        "calls": 140,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "pressesSentInFlight": 9,
+        "panelOpenTicks": 9,
+        "framesOver25MsCount": 20,
+        "framesOver25MsTransitionCount": 5,
+        "framesOver25MsRandomCount": 15,
+        "framesOver25MsEvents": [
+          {
+            "elapsedMs": 3476,
+            "dtMs": 33.2,
+            "room": "hallway",
+            "walking": true,
+            "cause": "room_transition"
+          },
+          {
+            "elapsedMs": 3693,
+            "dtMs": 33.4,
+            "room": "hallway",
+            "walking": true,
+            "cause": "room_transition"
+          },
+          {
+            "elapsedMs": 3993,
+            "dtMs": 33,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4093,
+            "dtMs": 33.1,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4177,
+            "dtMs": 33.6,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4243,
+            "dtMs": 33.3,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4376,
+            "dtMs": 33.1,
+            "room": "hallway",
+            "walking": false,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4427,
+            "dtMs": 33.5,
+            "room": "hallway",
+            "walking": false,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4560,
+            "dtMs": 33.2,
+            "room": "hallway",
+            "walking": false,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4643,
+            "dtMs": 33,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4727,
+            "dtMs": 33.5,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4810,
+            "dtMs": 33.2,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4893,
+            "dtMs": 33.3,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 4976,
+            "dtMs": 33.3,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 5110,
+            "dtMs": 33.2,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 5210,
+            "dtMs": 33.7,
+            "room": "kitchen",
+            "walking": true,
+            "cause": "room_transition"
+          },
+          {
+            "elapsedMs": 10076,
+            "dtMs": 32.9,
+            "room": "hallway",
+            "walking": true,
+            "cause": "room_transition"
+          },
+          {
+            "elapsedMs": 10159,
+            "dtMs": 33.1,
+            "room": "hallway",
+            "walking": true,
+            "cause": "room_transition"
+          },
+          {
+            "elapsedMs": 10409,
+            "dtMs": 33.1,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 10726,
+            "dtMs": 33.2,
+            "room": "hallway",
+            "walking": true,
+            "cause": "random"
+          }
+        ]
+      }
+    }
+  }
+}
