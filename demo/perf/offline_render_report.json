@@ -1,0 +1,205 @@
+{
+  "step": "5_offline_renders",
+  "banner_text": "Simulated decoder and households. Not a real BCI. No patient data.",
+  "watermark_text": "SIMULATION",
+  "stills": {
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "resolution": "1920x1080",
+    "samples": 16,
+    "items": {
+      "bedroom1_01_overview_day.png": {
+        "room": "bedroom_1",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 54.04,
+        "size_bytes": 2419650
+      },
+      "bedroom1_02_desk_window_day.png": {
+        "room": "bedroom_1",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 54.61,
+        "size_bytes": 2278391
+      },
+      "living_01_lounge_day.png": {
+        "room": "living_room",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 66.07,
+        "size_bytes": 2355936
+      },
+      "living_02_sofa_window_day.png": {
+        "room": "living_room",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 78.86,
+        "size_bytes": 2356571
+      },
+      "kitchen_01_overview_day.png": {
+        "room": "kitchen",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 53.6,
+        "size_bytes": 2314631
+      },
+      "kitchen_02_island_north_day.png": {
+        "room": "kitchen",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 53.71,
+        "size_bytes": 2321717
+      },
+      "bedroom2_01_overview_day.png": {
+        "room": "bedroom_2",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 53.85,
+        "size_bytes": 2414068
+      },
+      "bedroom2_02_desk_corner_day.png": {
+        "room": "bedroom_2",
+        "lighting": "day",
+        "samples": 16,
+        "render_seconds": 52.06,
+        "size_bytes": 2290043
+      },
+      "bedroom1_03_bedside_night.png": {
+        "room": "bedroom_1",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 59.29,
+        "size_bytes": 2178367
+      },
+      "bedroom1_04_reverse_night.png": {
+        "room": "bedroom_1",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 58.2,
+        "size_bytes": 2227054
+      },
+      "living_03_cinema_night.png": {
+        "room": "living_room",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 62.21,
+        "size_bytes": 2191386
+      },
+      "living_04_archway_night.png": {
+        "room": "living_room",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 56.47,
+        "size_bytes": 2154598
+      },
+      "kitchen_03_pendant_night.png": {
+        "room": "kitchen",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 62.04,
+        "size_bytes": 2189599
+      },
+      "kitchen_04_barstools_night.png": {
+        "room": "kitchen",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 67.93,
+        "size_bytes": 2159691
+      },
+      "bedroom2_03_bedside_night.png": {
+        "room": "bedroom_2",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 56.77,
+        "size_bytes": 2185737
+      },
+      "bedroom2_04_reverse_night.png": {
+        "room": "bedroom_2",
+        "lighting": "night",
+        "samples": 16,
+        "render_seconds": 49.82,
+        "size_bytes": 2154434
+      }
+    },
+    "time_budget_seconds": 300.0,
+    "total_render_seconds": 939.53,
+    "completed_count": 16,
+    "target_count": 16
+  },
+  "video": {
+    "engine": "BLENDER_EEVEE",
+    "resolution": "1280x720",
+    "fps": 18,
+    "duration_seconds": 24.0,
+    "total_frames": 432,
+    "frames_completed": 432,
+    "taa_samples": 4,
+    "time_budget_seconds": 480.0,
+    "stopped_on_budget": false,
+    "frame_render_seconds_last_run": 141.96,
+    "frame_render_seconds_accum": 622.34,
+    "encode_seconds": 20.37,
+    "video_path": "renders/walkthrough_720p.mp4",
+    "video_size_bytes": 3730256
+  },
+  "video_30fps_1080p": {
+    "engine": "BLENDER_EEVEE",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "duration_seconds": 20.0,
+    "total_frames": 600,
+    "frames_completed": 600,
+    "taa_samples": 4,
+    "time_budget_seconds": 180.0,
+    "stopped_on_budget": false,
+    "frame_render_seconds_last_run": 38.12,
+    "frame_render_seconds_accum": 1575.13,
+    "encode_seconds": 52.06,
+    "video_path": "renders/walkthrough_1080p_30fps.mp4",
+    "video_size_bytes": 7146166
+  },
+  "stills_hq": {
+    "engine": "CYCLES",
+    "denoiser": "OPENIMAGEDENOISE",
+    "resolution": "1920x1080",
+    "samples": 96,
+    "items": {
+      "bedroom1_01_overview_day.png": {
+        "room": "bedroom_1",
+        "lighting": "day",
+        "samples": 96,
+        "render_seconds": 349.02,
+        "size_bytes": 2412669,
+        "path": "renders/cycles_stills_hq/bedroom1_01_overview_day.png"
+      },
+      "kitchen_01_overview_day.png": {
+        "room": "kitchen",
+        "lighting": "day",
+        "samples": 96,
+        "render_seconds": 392.77,
+        "size_bytes": 2310722,
+        "path": "renders/cycles_stills_hq/kitchen_01_overview_day.png"
+      },
+      "living_03_cinema_night.png": {
+        "room": "living_room",
+        "lighting": "night",
+        "samples": 96,
+        "render_seconds": 290.64,
+        "size_bytes": 2180520,
+        "path": "renders/cycles_stills_hq/living_03_cinema_night.png"
+      },
+      "bedroom2_03_bedside_night.png": {
+        "room": "bedroom_2",
+        "lighting": "night",
+        "samples": 96,
+        "render_seconds": 320.99,
+        "size_bytes": 2175173,
+        "path": "renders/cycles_stills_hq/bedroom2_03_bedside_night.png"
+      }
+    },
+    "time_budget_seconds": 1200.0,
+    "total_render_seconds": 1353.42,
+    "completed_count": 4,
+    "target_count": 4
+  }
+}
