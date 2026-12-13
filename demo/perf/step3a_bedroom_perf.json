@@ -1,0 +1,90 @@
+{
+  "step": "3a_bedroom_vertical_slice",
+  "host_cpu": "13th Gen Intel Core i5-1335U",
+  "presets": {
+    "Balanced": {
+      "preset": "Balanced",
+      "viewport": "1920x1080",
+      "webgl": {
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)"
+      },
+      "day": {
+        "preset": "Balanced",
+        "fps": 57.98355690177413,
+        "avgMs": 17.246268656716417,
+        "p95Ms": 17.100000000000364,
+        "loadMs": 566,
+        "triangles": 10960,
+        "calls": 112,
+        "samples": 201
+      },
+      "night": {
+        "preset": "Balanced",
+        "fps": 58.54086884406175,
+        "avgMs": 17.082083333333337,
+        "p95Ms": 17.300000000000182,
+        "loadMs": 566,
+        "triangles": 10744,
+        "calls": 110,
+        "samples": 240
+      },
+      "walk_test_delta_m": 1.182,
+      "console_errors": [],
+      "failed_requests": []
+    },
+    "High": {
+      "preset": "High",
+      "viewport": "1920x1080",
+      "webgl": {
+        "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x0000A7A1) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Intel)"
+      },
+      "day": {
+        "preset": "High",
+        "fps": 19.77763523626256,
+        "avgMs": 50.56216216216216,
+        "p95Ms": 66.5,
+        "loadMs": 272,
+        "triangles": 10977,
+        "calls": 129,
+        "samples": 148
+      },
+      "night": {
+        "preset": "High",
+        "fps": 18.94736842105263,
+        "avgMs": 52.777777777777786,
+        "p95Ms": 66.70000000000073,
+        "loadMs": 272,
+        "triangles": 10761,
+        "calls": 127,
+        "samples": 198
+      },
+      "walk_test_delta_m": 1.154,
+      "console_errors": [],
+      "failed_requests": []
+    }
+  },
+  "bake_and_assets": {
+    "scene": "bedroom_vertical_slice",
+    "blender_version": "5.1.0",
+    "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+    "bake_resolution": 512,
+    "bake_samples": 48,
+    "denoiser": "OPENIMAGEDENOISE",
+    "day_bake_seconds": 20.95,
+    "night_bake_seconds": 7.31,
+    "total_bake_seconds": 28.26,
+    "triangle_estimate": 2092,
+    "compression": {
+      "blender_draco_enabled": true,
+      "external_ktx2_toktx": false,
+      "external_meshopt_gltfpack": false,
+      "uncompressed_glb_bytes": 3818252,
+      "draco_glb_bytes": 3662008,
+      "avatar_glb_bytes": 128908,
+      "lm_day_bytes": 250520,
+      "lm_night_bytes": 183894
+    }
+  }
+}
