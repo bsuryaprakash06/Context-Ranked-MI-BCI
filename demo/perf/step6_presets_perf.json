@@ -1,0 +1,605 @@
+{
+  "step": "6_route_parity_and_preset_comparison",
+  "hardware_baseline": "Intel Core i5-1335U / Iris Xe iGPU (Windows, Edge, 1920x1080)",
+  "power_telemetry": {
+    "powercfg_active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "windows_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "windows_overlay_mode": "Best performance",
+    "power_line_status": "Online",
+    "battery_pct": 97
+  },
+  "route": "bedroom_1 -> living_room -> hallway -> kitchen (with MI panel open + async presses)",
+  "target_p95_ms": 20.0,
+  "stop_rule_p95_ms": 25.0,
+  "target_over25ms_pct": 1.0,
+  "assets_and_bake": {
+    "step": "3b_full_house_6_rooms",
+    "blender_version": "5.1.0",
+    "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+    "floor_area_net_m2": 185.6,
+    "texture_tiers": {
+      "main_surfaces_px": 1024,
+      "small_props_px": 512,
+      "lightmaps_px": 1024,
+      "glb_image_format": "JPEG (quality 84; KTX2 skipped)"
+    },
+    "bake_samples": 40,
+    "bake_seconds": {
+      "bedroom_1_day": 48.59,
+      "bedroom_1_night": 31.69,
+      "living_room_day": 57.31,
+      "living_room_night": 31.83,
+      "kitchen_day": 39.83,
+      "kitchen_night": 27.25,
+      "hallway_day": 38.5,
+      "hallway_night": 27.49,
+      "bathroom_day": 40.89,
+      "bathroom_night": 30.49,
+      "bedroom_2_day": 45.76,
+      "bedroom_2_night": 31.68,
+      "total": 451.31
+    },
+    "glb_sizes_bytes": {
+      "bedroom_1": 2997500,
+      "living_room": 3004976,
+      "kitchen": 1311324,
+      "hallway": 2967336,
+      "bathroom": 375880,
+      "bedroom_2": 2991292,
+      "shared_exterior": 20976,
+      "avatar": 128908
+    },
+    "lightmaps_total_bytes": 6956124,
+    "hdri_bytes": 1533412,
+    "total_glbs_bytes": 13798192,
+    "total_house_assets_bytes": 22287728,
+    "budget_limit_bytes": 83886080,
+    "merged_node_counts": {
+      "bedroom_1": 40,
+      "living_room": 43,
+      "kitchen": 38,
+      "hallway": 33,
+      "bathroom": 22,
+      "bedroom_2": 37,
+      "exterior": 19
+    }
+  },
+  "runs": {
+    "balanced_headless": {
+      "label": "Balanced (0.75x, BasicShadowMap, 2-adj cap) - Headless",
+      "preset": "Balanced",
+      "headless": true,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 1911.9,
+        "threeInitMs": 1683,
+        "compileAsyncMs": 878
+      },
+      "stationary": {
+        "fps": 59.99,
+        "avgMs": 16.67,
+        "p95Ms": 17,
+        "p99Ms": 17.5,
+        "maxMs": 17.5,
+        "framesOver25MsCount": 0,
+        "samples": 91
+      },
+      "step4RouteWalk": {
+        "durationS": 10.81,
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 17,
+        "p99Ms": 17.3,
+        "maxMs": 17.6,
+        "samples": 649,
+        "triangles": 11904,
+        "calls": 70,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "roomTransitionCount": 4,
+        "pressesSentInFlight": 9,
+        "panelOpenTicks": 9,
+        "framesOver25MsCount": 0,
+        "framesOver25MsPct": 0.0,
+        "framesOver25MsTransitionCount": 0,
+        "framesOver25MsRandomCount": 0,
+        "framesOver25MsEvents": []
+      }
+    },
+    "balanced_visible": {
+      "label": "Balanced (0.75x, BasicShadowMap, 2-adj cap) - Visible",
+      "preset": "Balanced",
+      "headless": false,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 1824.8,
+        "threeInitMs": 1638,
+        "compileAsyncMs": 825
+      },
+      "stationary": {
+        "fps": 58.72,
+        "avgMs": 17.03,
+        "p95Ms": 17.1,
+        "p99Ms": 50.3,
+        "maxMs": 50.3,
+        "framesOver25MsCount": 1,
+        "samples": 91
+      },
+      "step4RouteWalk": {
+        "durationS": 10.8,
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 17.1,
+        "p99Ms": 17.3,
+        "maxMs": 17.6,
+        "samples": 649,
+        "triangles": 11980,
+        "calls": 71,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "roomTransitionCount": 4,
+        "pressesSentInFlight": 9,
+        "panelOpenTicks": 9,
+        "framesOver25MsCount": 0,
+        "framesOver25MsPct": 0.0,
+        "framesOver25MsTransitionCount": 0,
+        "framesOver25MsRandomCount": 0,
+        "framesOver25MsEvents": []
+      }
+    },
+    "quality_headless": {
+      "label": "Quality (1.0x SMAA only, no bloom, BasicShadowMap, 2-adj cap) - Headless",
+      "preset": "Quality",
+      "headless": true,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2713.3,
+        "threeInitMs": 1673,
+        "compileAsyncMs": 899
+      },
+      "stationary": {
+        "fps": 36.91,
+        "avgMs": 27.09,
+        "p95Ms": 33.7,
+        "p99Ms": 50.4,
+        "maxMs": 50.4,
+        "framesOver25MsCount": 33,
+        "samples": 56
+      },
+      "step4RouteWalk": {
+        "durationS": 10.81,
+        "fps": 38.92,
+        "avgMs": 25.69,
+        "p95Ms": 33.6,
+        "p99Ms": 50,
+        "maxMs": 83.3,
+        "samples": 421,
+        "triangles": 12060,
+        "calls": 76,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "roomTransitionCount": 4,
+        "pressesSentInFlight": 7,
+        "panelOpenTicks": 8,
+        "framesOver25MsCount": 217,
+        "framesOver25MsPct": 51.54,
+        "framesOver25MsTransitionCount": 30,
+        "framesOver25MsRandomCount": 187,
+        "framesOver25MsEvents": [
+          {
+            "elapsedMs": 5,
+            "dtMs": 33,
+            "room": "bedroom_1",
+            "walking": false,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 55,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 89,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 155,
+            "dtMs": 33,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 205,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 255,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 305,
+            "dtMs": 33.1,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 339,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 422,
+            "dtMs": 49.9,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 456,
+            "dtMs": 33.7,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 555,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 605,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 655,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 689,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 738,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 788,
+            "dtMs": 32.9,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 838,
+            "dtMs": 32.9,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 889,
+            "dtMs": 33.5,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 955,
+            "dtMs": 49.7,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1022,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1089,
+            "dtMs": 33.5,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1139,
+            "dtMs": 33.5,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1189,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1239,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1289,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          }
+        ]
+      }
+    },
+    "quality_visible": {
+      "label": "Quality (1.0x SMAA only, no bloom, BasicShadowMap, 2-adj cap) - Visible",
+      "preset": "Quality",
+      "headless": false,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2960.0,
+        "threeInitMs": 1761,
+        "compileAsyncMs": 865
+      },
+      "stationary": {
+        "fps": 33.92,
+        "avgMs": 29.48,
+        "p95Ms": 33.6,
+        "p99Ms": 34,
+        "maxMs": 34,
+        "framesOver25MsCount": 40,
+        "samples": 52
+      },
+      "step4RouteWalk": {
+        "durationS": 10.82,
+        "fps": 30.14,
+        "avgMs": 33.18,
+        "p95Ms": 50.2,
+        "p99Ms": 100.1,
+        "maxMs": 166.4,
+        "samples": 327,
+        "triangles": 12060,
+        "calls": 76,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "roomTransitionCount": 4,
+        "pressesSentInFlight": 8,
+        "panelOpenTicks": 8,
+        "framesOver25MsCount": 236,
+        "framesOver25MsPct": 72.17,
+        "framesOver25MsTransitionCount": 30,
+        "framesOver25MsRandomCount": 206,
+        "framesOver25MsEvents": [
+          {
+            "elapsedMs": 10,
+            "dtMs": 33.5,
+            "room": "bedroom_1",
+            "walking": false,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 43,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 76,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 127,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 176,
+            "dtMs": 33.1,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 210,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 243,
+            "dtMs": 33.5,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 276,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 310,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 360,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 410,
+            "dtMs": 50,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 526,
+            "dtMs": 116.7,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 643,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 710,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 760,
+            "dtMs": 50.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 810,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 860,
+            "dtMs": 49.9,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 960,
+            "dtMs": 50.1,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1010,
+            "dtMs": 49.8,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1110,
+            "dtMs": 33.1,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1143,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1193,
+            "dtMs": 33.4,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1227,
+            "dtMs": 33.8,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1260,
+            "dtMs": 32.8,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          },
+          {
+            "elapsedMs": 1310,
+            "dtMs": 33.2,
+            "room": "bedroom_1",
+            "walking": true,
+            "cause": "random"
+          }
+        ]
+      }
+    }
+  }
+}
