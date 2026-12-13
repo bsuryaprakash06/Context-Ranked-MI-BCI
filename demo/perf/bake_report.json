@@ -1,0 +1,22 @@
+{
+  "scene": "bedroom_vertical_slice",
+  "blender_version": "5.1.0",
+  "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+  "bake_resolution": 512,
+  "bake_samples": 48,
+  "denoiser": "OPENIMAGEDENOISE",
+  "day_bake_seconds": 20.95,
+  "night_bake_seconds": 7.31,
+  "total_bake_seconds": 28.26,
+  "triangle_estimate": 2092,
+  "compression": {
+    "blender_draco_enabled": true,
+    "external_ktx2_toktx": false,
+    "external_meshopt_gltfpack": false,
+    "uncompressed_glb_bytes": 3818252,
+    "draco_glb_bytes": 3662008,
+    "avatar_glb_bytes": 128908,
+    "lm_day_bytes": 250520,
+    "lm_night_bytes": 183894
+  }
+}
