@@ -1,0 +1,30 @@
+{
+  "step": "3b_two_rooms_bedroom_and_living",
+  "blender_version": "5.1.0",
+  "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+  "texture_max_px": 512,
+  "texture_format": "JPEG (quality 84; KTX2 toktx absent)",
+  "bake_resolution": 512,
+  "bake_samples": 40,
+  "bake_seconds": {
+    "bedroom_day": 20.84,
+    "bedroom_night": 5.93,
+    "living_day": 20.87,
+    "living_night": 6.52,
+    "total": 54.16
+  },
+  "glb_sizes_bytes": {
+    "bedroom_1": 300340,
+    "living_room": 304936,
+    "shared_exterior": 9344,
+    "avatar": 128908,
+    "two_rooms_plus_shared_total": 743528,
+    "projected_whole_house_6_zones": 1794718,
+    "budget_limit_bytes": 83886080
+  },
+  "merged_object_counts": {
+    "bedroom_1_nodes": 40,
+    "living_room_nodes": 43,
+    "exterior_nodes": 8
+  }
+}
