@@ -1,0 +1,312 @@
+{
+  "step": "3b_full_house_perf",
+  "hardware_baseline": "Intel Core i5-1335U / Iris Xe iGPU (Windows, Edge, 1920x1080)",
+  "windows_power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "default_preset": "Balanced",
+  "stop_rule_visible_walk_p95_ms": 25.0,
+  "assets_and_bake": {
+    "step": "3b_full_house_6_rooms",
+    "blender_version": "5.1.0",
+    "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+    "floor_area_net_m2": 185.6,
+    "texture_tiers": {
+      "main_surfaces_px": 1024,
+      "small_props_px": 512,
+      "lightmaps_px": 1024,
+      "glb_image_format": "JPEG (quality 84; KTX2 skipped)"
+    },
+    "bake_samples": 40,
+    "bake_seconds": {
+      "bedroom_1_day": 37.26,
+      "bedroom_1_night": 25.25,
+      "living_room_day": 44.85,
+      "living_room_night": 29.19,
+      "kitchen_day": 35.5,
+      "kitchen_night": 23.88,
+      "hallway_day": 38.5,
+      "hallway_night": 27.49,
+      "bathroom_day": 36.66,
+      "bathroom_night": 28.85,
+      "bedroom_2_day": 36.02,
+      "bedroom_2_night": 23.48,
+      "total": 386.93
+    },
+    "glb_sizes_bytes": {
+      "bedroom_1": 2997392,
+      "living_room": 3005048,
+      "kitchen": 1311368,
+      "hallway": 2967336,
+      "bathroom": 368068,
+      "bedroom_2": 2991464,
+      "shared_exterior": 20976,
+      "avatar": 128908
+    },
+    "lightmaps_total_bytes": 6954900,
+    "hdri_bytes": 1533412,
+    "total_glbs_bytes": 13790560,
+    "total_house_assets_bytes": 22278872,
+    "budget_limit_bytes": 83886080,
+    "merged_node_counts": {
+      "bedroom_1": 40,
+      "living_room": 43,
+      "kitchen": 38,
+      "hallway": 33,
+      "bathroom": 15,
+      "bedroom_2": 37,
+      "exterior": 19
+    }
+  },
+  "runs": {
+    "balanced_512_baseline_headless": {
+      "label": "Balanced 512px Tier Baseline (Headless)",
+      "headless": true,
+      "texCapPx": 512,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2519.3,
+        "threeInitMs": 2014,
+        "compileAsyncMs": 887
+      },
+      "gpuMemory": {
+        "vramMb": 46.67,
+        "uniqueTextures": 32,
+        "rendererTextures": 37
+      },
+      "stationary": {
+        "fps": 60.02,
+        "avgMs": 16.66,
+        "p95Ms": 16.8,
+        "p99Ms": 17.1,
+        "maxMs": 17.1,
+        "triangles": 11868,
+        "calls": 68,
+        "culledRooms": 4,
+        "totalRooms": 6,
+        "instancedGroups": 8,
+        "samples": 98
+      },
+      "sustainedWalk10s": {
+        "durationS": 10.8,
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 16.9,
+        "p99Ms": 17.1,
+        "maxMs": 17.3,
+        "triangles": 18444,
+        "calls": 130,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "maxCulledPerVisitedRoom": {
+          "bedroom_1": 4,
+          "living_room": 3,
+          "hallway": 2,
+          "kitchen": 5
+        },
+        "samples": 649
+      },
+      "shotCullingByRoom": {},
+      "uiAndCollision": {}
+    },
+    "balanced_1k_1024_headless": {
+      "label": "Balanced 1K Main + 1024 Lightmaps + 512 Props (Headless)",
+      "headless": true,
+      "texCapPx": 1024,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 1857.5,
+        "threeInitMs": 1571,
+        "compileAsyncMs": 837
+      },
+      "gpuMemory": {
+        "vramMb": 146.67,
+        "uniqueTextures": 32,
+        "rendererTextures": 37
+      },
+      "stationary": {
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "p99Ms": 17.1,
+        "maxMs": 17.1,
+        "triangles": 11868,
+        "calls": 68,
+        "culledRooms": 4,
+        "totalRooms": 6,
+        "instancedGroups": 8,
+        "samples": 97
+      },
+      "sustainedWalk10s": {
+        "durationS": 10.8,
+        "fps": 59.26,
+        "avgMs": 16.87,
+        "p95Ms": 16.9,
+        "p99Ms": 33.1,
+        "maxMs": 33.4,
+        "triangles": 18520,
+        "calls": 131,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "maxCulledPerVisitedRoom": {
+          "bedroom_1": 4,
+          "living_room": 3,
+          "hallway": 2,
+          "kitchen": 5
+        },
+        "samples": 641
+      },
+      "shotCullingByRoom": {
+        "bedroom_1": 4,
+        "living_room": 3,
+        "kitchen": 4,
+        "hallway": 2,
+        "bathroom": 5,
+        "bedroom_2": 4
+      },
+      "uiAndCollision": {
+        "hudCollapsedOk": true,
+        "presentationMode": {
+          "hasClass": true,
+          "bannerVisible": true,
+          "bannerTextOk": true,
+          "panelHidden": true,
+          "perfHidden": true
+        },
+        "bathroomRule": {
+          "roomLabel": "Bathroom",
+          "noDevicesVisible": true,
+          "activeCue": "entryway",
+          "culledInBath": 5
+        },
+        "wallClampBed1Liv": {
+          "x": -2.56,
+          "z": 1.4
+        },
+        "wallClampKitBath": {
+          "x": -5.26,
+          "z": -8.2
+        },
+        "collisionPassed": true
+      }
+    },
+    "high_1k_1024_headless": {
+      "label": "High (needs stronger GPU) 1K/1024 (Headless)",
+      "headless": true,
+      "texCapPx": 1024,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 3265.6,
+        "threeInitMs": 2561,
+        "compileAsyncMs": 1841
+      },
+      "gpuMemory": {
+        "vramMb": 146.67,
+        "uniqueTextures": 32,
+        "rendererTextures": 54
+      },
+      "stationary": {
+        "fps": 23.13,
+        "avgMs": 43.23,
+        "p95Ms": 50.2,
+        "p99Ms": 50.2,
+        "maxMs": 50.2,
+        "triangles": 24805,
+        "calls": 122,
+        "culledRooms": 4,
+        "totalRooms": 6,
+        "instancedGroups": 8,
+        "samples": 37
+      },
+      "sustainedWalk10s": {
+        "durationS": 10.81,
+        "fps": 22.47,
+        "avgMs": 44.51,
+        "p95Ms": 50.4,
+        "p99Ms": 166.8,
+        "maxMs": 399.8,
+        "triangles": 30397,
+        "calls": 190,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "maxCulledPerVisitedRoom": {
+          "bedroom_1": 4,
+          "living_room": 3,
+          "hallway": 2,
+          "kitchen": 5
+        },
+        "samples": 243
+      },
+      "shotCullingByRoom": {},
+      "uiAndCollision": {}
+    },
+    "balanced_1k_1024_visible": {
+      "label": "Balanced 1K Main + 1024 Lightmaps - Visible Window",
+      "headless": false,
+      "texCapPx": 1024,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2122.9,
+        "threeInitMs": 1819,
+        "compileAsyncMs": 929
+      },
+      "gpuMemory": {
+        "vramMb": 146.67,
+        "uniqueTextures": 32,
+        "rendererTextures": 37
+      },
+      "stationary": {
+        "fps": 59.39,
+        "avgMs": 16.84,
+        "p95Ms": 17.1,
+        "p99Ms": 33.2,
+        "maxMs": 33.2,
+        "triangles": 11868,
+        "calls": 68,
+        "culledRooms": 4,
+        "totalRooms": 6,
+        "instancedGroups": 8,
+        "samples": 96
+      },
+      "sustainedWalk10s": {
+        "durationS": 10.8,
+        "fps": 59.82,
+        "avgMs": 16.72,
+        "p95Ms": 16.9,
+        "p99Ms": 17.1,
+        "maxMs": 33.1,
+        "triangles": 18444,
+        "calls": 130,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "maxCulledPerVisitedRoom": {
+          "bedroom_1": 4,
+          "living_room": 3,
+          "hallway": 2,
+          "kitchen": 5
+        },
+        "samples": 648
+      },
+      "shotCullingByRoom": {},
+      "uiAndCollision": {}
+    }
+  }
+}
