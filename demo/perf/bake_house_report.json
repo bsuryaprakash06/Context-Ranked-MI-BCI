@@ -1,0 +1,52 @@
+{
+  "step": "3b_full_house_6_rooms",
+  "blender_version": "5.1.0",
+  "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+  "floor_area_net_m2": 185.6,
+  "texture_tiers": {
+    "main_surfaces_px": 1024,
+    "small_props_px": 512,
+    "lightmaps_px": 1024,
+    "glb_image_format": "JPEG (quality 84; KTX2 skipped)"
+  },
+  "bake_samples": 40,
+  "bake_seconds": {
+    "bedroom_1_day": 48.59,
+    "bedroom_1_night": 31.69,
+    "living_room_day": 57.31,
+    "living_room_night": 31.83,
+    "kitchen_day": 39.83,
+    "kitchen_night": 27.25,
+    "hallway_day": 38.5,
+    "hallway_night": 27.49,
+    "bathroom_day": 40.89,
+    "bathroom_night": 30.49,
+    "bedroom_2_day": 45.76,
+    "bedroom_2_night": 31.68,
+    "total": 451.31
+  },
+  "glb_sizes_bytes": {
+    "bedroom_1": 2997500,
+    "living_room": 3004976,
+    "kitchen": 1311324,
+    "hallway": 2967336,
+    "bathroom": 375880,
+    "bedroom_2": 2991292,
+    "shared_exterior": 20976,
+    "avatar": 128908
+  },
+  "lightmaps_total_bytes": 6956124,
+  "hdri_bytes": 1533412,
+  "total_glbs_bytes": 13798192,
+  "total_house_assets_bytes": 22287728,
+  "budget_limit_bytes": 83886080,
+  "merged_node_counts": {
+    "bedroom_1": 40,
+    "living_room": 43,
+    "kitchen": 38,
+    "hallway": 33,
+    "bathroom": 22,
+    "bedroom_2": 37,
+    "exterior": 19
+  }
+}
