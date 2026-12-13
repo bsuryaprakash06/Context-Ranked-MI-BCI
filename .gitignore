@@ -36,3 +36,21 @@ results/step_c_dev_cross_cache/
 results/step_e_test_cache/
 results/literature_sources/pdfs/
 results/literature_sources/texts/
+
+# Demo build artifacts, dependencies, GLBs, baked textures, and video recordings
+demo/frontend/node_modules/
+demo/frontend/dist/
+demo/frontend/public/assets/
+demo/frontend/public/draco/
+demo/assets_src/
+demo/blender/baked/
+demo/recordings/
+demo/renders/
+*.glb
+*.gltf
+*.blend1
+*.hdr
+*.exr
+*.ktx2
+*.mp4
+*.webm
