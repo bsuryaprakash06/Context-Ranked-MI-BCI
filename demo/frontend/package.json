@@ -1,0 +1,19 @@
+{
+  "name": "mi-smart-home-demo-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup-draco": "node scripts/copy-draco.mjs",
+    "dev": "node scripts/copy-draco.mjs && vite --host 127.0.0.1 --port 5173",
+    "build": "node scripts/copy-draco.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
