@@ -1,0 +1,4 @@
+# Demo-only Python dependencies (installed alongside locked paper environment in .venv)
+fastapi==0.168.0
+uvicorn==0.56.0
+playwright==1.66.0
