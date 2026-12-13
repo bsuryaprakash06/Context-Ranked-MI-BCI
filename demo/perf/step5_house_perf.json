@@ -1,0 +1,175 @@
+{
+  "step": "5_smoothness_and_device_polish",
+  "hardware_baseline": "Intel Core i5-1335U / Iris Xe iGPU (Windows, Edge, 1920x1080)",
+  "power_telemetry": {
+    "powercfg_active_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "windows_overlay_guid": "ded574b5-45a0-4f42-8737-46345c09c238",
+    "windows_overlay_mode": "Best performance",
+    "power_line_status": "Online",
+    "battery_pct": 98
+  },
+  "target_visible_walk_over25ms_pct": 1.0,
+  "stop_rule_visible_walk_p95_ms": 25.0,
+  "before_vs_after_visible_walk": {
+    "step4_visible_walk_fps": 58.15,
+    "step4_visible_walk_p95_ms": 17.1,
+    "step4_visible_walk_over25ms_count": 20,
+    "step4_visible_walk_samples": 628,
+    "step4_visible_walk_over25ms_pct": 3.18,
+    "step5_visible_walk_fps": 59.91,
+    "step5_visible_walk_p95_ms": 16.9,
+    "step5_visible_walk_over25ms_count": 1,
+    "step5_visible_walk_samples": 650,
+    "step5_visible_walk_over25ms_pct": 0.15
+  },
+  "assets_and_bake": {
+    "step": "3b_full_house_6_rooms",
+    "blender_version": "5.1.0",
+    "cycles_device": "CPU (13th Gen Intel Core i5-1335U)",
+    "floor_area_net_m2": 185.6,
+    "texture_tiers": {
+      "main_surfaces_px": 1024,
+      "small_props_px": 512,
+      "lightmaps_px": 1024,
+      "glb_image_format": "JPEG (quality 84; KTX2 skipped)"
+    },
+    "bake_samples": 40,
+    "bake_seconds": {
+      "bedroom_1_day": 48.59,
+      "bedroom_1_night": 31.69,
+      "living_room_day": 57.31,
+      "living_room_night": 31.83,
+      "kitchen_day": 39.83,
+      "kitchen_night": 27.25,
+      "hallway_day": 38.5,
+      "hallway_night": 27.49,
+      "bathroom_day": 40.89,
+      "bathroom_night": 30.49,
+      "bedroom_2_day": 45.76,
+      "bedroom_2_night": 31.68,
+      "total": 451.31
+    },
+    "glb_sizes_bytes": {
+      "bedroom_1": 2997500,
+      "living_room": 3004976,
+      "kitchen": 1311324,
+      "hallway": 2967336,
+      "bathroom": 375880,
+      "bedroom_2": 2991292,
+      "shared_exterior": 20976,
+      "avatar": 128908
+    },
+    "lightmaps_total_bytes": 6956124,
+    "hdri_bytes": 1533412,
+    "total_glbs_bytes": 13798192,
+    "total_house_assets_bytes": 22287728,
+    "budget_limit_bytes": 83886080,
+    "merged_node_counts": {
+      "bedroom_1": 40,
+      "living_room": 43,
+      "kitchen": 38,
+      "hallway": 33,
+      "bathroom": 22,
+      "bedroom_2": 37,
+      "exterior": 19
+    }
+  },
+  "runs": {
+    "balanced_headless": {
+      "label": "Balanced (Default) Step 5 - Headless",
+      "headless": true,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2533.2,
+        "threeInitMs": 1917,
+        "compileAsyncMs": 1031
+      },
+      "stationary": {
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 16.8,
+        "p99Ms": 17.2,
+        "maxMs": 17.2,
+        "framesOver25MsCount": 0,
+        "samples": 97
+      },
+      "sustainedWalkWithMiPanel10s": {
+        "durationS": 10.81,
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 16.9,
+        "p99Ms": 17.1,
+        "maxMs": 17.4,
+        "samples": 649,
+        "triangles": 11904,
+        "calls": 70,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "pressesSentInFlight": 9,
+        "panelOpenTicks": 9,
+        "framesOver25MsCount": 0,
+        "framesOver25MsTransitionCount": 0,
+        "framesOver25MsRandomCount": 0,
+        "framesOver25MsEvents": [],
+        "framesOver25MsPct": 0.0
+      }
+    },
+    "balanced_visible": {
+      "label": "Balanced (Default) Step 5 - Visible Window (MI Panel + Async Presses)",
+      "headless": false,
+      "bannerVerified": true,
+      "consoleErrors": [],
+      "coldLoad": {
+        "navToReadyMs": 2422.0,
+        "threeInitMs": 1934,
+        "compileAsyncMs": 1039
+      },
+      "stationary": {
+        "fps": 60.0,
+        "avgMs": 16.67,
+        "p95Ms": 17.1,
+        "p99Ms": 17.3,
+        "maxMs": 17.3,
+        "framesOver25MsCount": 0,
+        "samples": 97
+      },
+      "sustainedWalkWithMiPanel10s": {
+        "durationS": 10.8,
+        "fps": 59.91,
+        "avgMs": 16.69,
+        "p95Ms": 16.9,
+        "p99Ms": 17.1,
+        "maxMs": 33.3,
+        "samples": 650,
+        "triangles": 11904,
+        "calls": 70,
+        "roomsVisited": [
+          "bedroom_1",
+          "living_room",
+          "hallway",
+          "kitchen"
+        ],
+        "pressesSentInFlight": 7,
+        "panelOpenTicks": 8,
+        "framesOver25MsCount": 1,
+        "framesOver25MsTransitionCount": 0,
+        "framesOver25MsRandomCount": 1,
+        "framesOver25MsEvents": [
+          {
+            "elapsedMs": 26,
+            "dtMs": 33.3,
+            "room": "bedroom_1",
+            "walking": false,
+            "cause": "random"
+          }
+        ],
+        "framesOver25MsPct": 0.15
+      }
+    }
+  }
+}
