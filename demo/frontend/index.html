@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context-Ranked Motor-Imagery Smart-Home Demo (simulated)</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="simulation-banner" role="alert">
+      <span>Simulated decoder and households. Not a real BCI. No patient data.</span>
+      <span class="banner-meta" id="banner-seed-badge">Seed: 42 | Full 6-Room House (Step 4)</span>
+    </div>
+
+    <div id="viewport-wrap">
+      <canvas id="scene-canvas"></canvas>
+      <div id="loading-overlay">
+        <div class="loader-box">
+          <div class="loader-title">Loading 3D Smart-Home Environment (6 Zones)…</div>
+          <div class="loader-sub" id="loading-status">Initializing bundled Three.js + Draco…</div>
+        </div>
+      </div>
+
+      <div id="perf-overlay" aria-live="polite">
+        <div><strong>Perf</strong> (<span id="perf-preset">Balanced</span>)</div>
+        <div>FPS: <span id="perf-fps">--</span> | Avg: <span id="perf-avg">--</span> ms</div>
+        <div>p95: <span id="perf-p95">--</span> | p99: <span id="perf-p99">--</span> | Max: <span id="perf-max">--</span> ms</div>
+        <div>Load: <span id="perf-load">--</span> s | Tris: <span id="perf-tris">--</span> | Calls: <span id="perf-calls">--</span></div>
+        <div>Culled: <span id="perf-culled">--</span> | VRAM: <span id="perf-vram">--</span> MiB | &gt;25ms: <span id="perf-gt25">0</span></div>
+      </div>
+
+      <div id="proximity-prompt" class="hidden" aria-live="polite">
+        <span id="proximity-text">Near Bedside Lamp — Click 3D device or press [E] for MI Menu</span>
+        <button id="btn-open-nearby" type="button" class="mini-btn">Open (E)</button>
+      </div>
+
+      <section id="mi-panel" class="hidden" aria-label="Motor Imagery Command Panel">
+        <header class="mi-header">
+          <div>
+            <div class="mi-title" id="mi-device-title">Bedside Lamp — Ranked Commands</div>
+            <div class="mi-sub">
+              Target: <strong id="mi-target-cmd">Lights On</strong> (Rank #<span id="mi-target-rank">1</span>) |
+              Presses: <span id="mi-presses">0</span>/<span id="mi-budget">25</span>
+            </div>
+          </div>
+          <button id="btn-close-mi" type="button" class="mini-btn" title="Close MI panel">Close</button>
+        </header>
+
+        <div id="mi-mismatch-alert" class="mismatch-alert hidden" role="status"></div>
+
+        <div id="mi-undo-alert" class="undo-alert hidden">
+          Wrong command (<strong id="undo-cmd-name">-</strong>)! Press <strong>Both fists = cancel/undo</strong>.
+        </div>
+
+        <ol id="ranked-list" class="ranked-list"></ol>
+
+        <div class="mi-buttons-grid">
+          <button id="mi-btn-up" data-action="left_fist" type="button" class="mi-btn">Left fist = up (1)</button>
+          <button id="mi-btn-down" data-action="right_fist" type="button" class="mi-btn">Right fist = down (2)</button>
+          <button id="mi-btn-select" data-action="both_feet" type="button" class="mi-btn mi-select">Both feet = select (3)</button>
+          <button id="mi-btn-undo" data-action="both_fists" type="button" class="mi-btn mi-undo">Both fists = cancel/undo (4)</button>
+        </div>
+
+        <div class="mi-footer">
+          <div id="mi-feedback" class="mi-feedback">Simulated decoder ready (not real EEG).</div>
+          <button id="btn-next-episode" type="button" class="mini-btn hidden">Next Episode</button>
+        </div>
+      </section>
+
+      <button id="btn-exit-presentation" type="button" class="floating-pill hidden" title="Show HUD and Perf (P)">
+        Exit Presentation (P)
+      </button>
+
+      <aside id="control-panel">
+        <header class="panel-header">
+          <div class="panel-title-row">
+            <h1>Context-Ranked MI Demo (simulated)</h1>
+            <div class="hdr-actions">
+              <button id="btn-collapse-hud" type="button" class="mini-btn" title="Collapse/Expand HUD (H)">Hide</button>
+              <button id="btn-presentation" type="button" class="mini-btn" title="Presentation Mode (P)">Present</button>
+            </div>
+          </div>
+          <div id="collapsed-summary" class="hidden">
+            Room: <code id="collapsed-room">Bedroom 1</code> | <code id="collapsed-cue">bedroom</code>
+          </div>
+          <p class="operator-note panel-body-item">
+            <strong>Operator Tool (Context Only):</strong>
+            WASD / click floor or mini-map to walk. Walking sets room context and is
+            <strong>NOT</strong> thought-controlled.
+          </p>
+        </header>
+
+        <section class="panel-section panel-body-item">
+          <h2>Floor Mini-Map (<span id="room-label">Bedroom 1</span>)</h2>
+          <canvas id="minimap-canvas" width="248" height="176" title="Click anywhere on floor plan to walk"></canvas>
+          <div id="no-devices-notice" class="small-muted hidden">
+            No devices here (decorative zone; holding last room cue).
+          </div>
+        </section>
+
+        <section class="panel-section panel-body-item">
+          <h2>Mode &amp; Simulated Decoder</h2>
+          <label class="field">
+            <span>Demo Mode (<code id="mode-badge">Free-play (Exploratory)</code>)</span>
+            <select id="mode-select">
+              <option value="free_play" selected>Free-play (Exploratory — operator sets context)</option>
+              <option value="scenario">Scenario Mode (Simulated household episodes)</option>
+            </select>
+          </label>
+          <div class="btn-row">
+            <label class="field" style="flex: 1">
+              <span>Ranking Strategy</span>
+              <select id="strategy-select">
+                <option value="learned_multi_cue" selected>Learned Multi-Cue</option>
+                <option value="fixed_equal_weights">Fixed Equal Weights</option>
+                <option value="device_state_only">Device-State Only</option>
+                <option value="fixed_menu">Fixed Menu</option>
+                <option value="oracle" id="opt-oracle-strategy" hidden disabled>Oracle (Scenario only)</option>
+              </select>
+            </label>
+            <label class="field" style="flex: 1">
+              <span>Scenario</span>
+              <select id="scenario-select" disabled>
+                <option value="stationary_heterogeneous" selected>Stationary</option>
+                <option value="abrupt_drift">Abrupt Drift</option>
+                <option value="gradual_drift">Gradual Drift</option>
+                <option value="misleading_cues">Misleading Cues</option>
+                <option value="uniform_cues">Uniform Cues</option>
+                <option value="very_noisy_home">Very Noisy</option>
+              </select>
+            </label>
+          </div>
+          <div class="btn-row" style="align-items: flex-end">
+            <label class="field" style="flex: 1">
+              <span>Seed</span>
+              <input id="input-seed" type="number" min="1" max="999999" value="42" />
+            </label>
+            <button id="btn-reset-session" type="button" class="quick-btn" style="flex: 0 0 auto">Reset</button>
+            <button id="btn-open-comparison" type="button" class="quick-btn" style="flex: 1">Comparison</button>
+          </div>
+          <label class="field">
+            <span>
+              Simulated MI Accuracy: <strong id="val-accuracy">40</strong>% (25–95%)
+            </span>
+            <input id="slider-accuracy" type="range" min="25" max="95" step="1" value="40" />
+          </label>
+          <div class="target-box">
+            <div>Target Command: <strong id="target-cmd">Sleep</strong> (Rank #<span id="target-rank">1</span>)</div>
+            <div class="status-line">
+              Room Cue: <code id="cue-room">bedroom</code> | Seed: <code id="seed-readout">42</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section panel-body-item">
+          <h2>Environment &amp; Graphics</h2>
+          <label class="field">
+            <span>
+              Time: <strong id="val-hour">22.5</strong>h (<code id="cue-time">night</code>)
+            </span>
+            <input id="slider-hour" type="range" min="0" max="24" step="0.5" value="22.5" />
+          </label>
+          <label class="field">
+            <span>
+              Temp: <strong id="val-temp">23.0</strong> °C (<code id="cue-temp">comfortable</code>) | Light:
+              <strong id="val-light">70</strong>% (<code id="cue-light">bright</code>)
+            </span>
+            <div class="btn-row">
+              <input id="slider-temp" type="range" min="15" max="32" step="0.5" value="23.0" />
+              <input id="slider-light" type="range" min="0" max="100" step="1" value="70" />
+            </div>
+          </label>
+          <p class="hint-text">Slider thresholds are demo UI choices, not paper-derived.</p>
+
+          <label class="field">
+            <span>Graphics Preset (Default: Balanced)</span>
+            <select id="preset-select">
+              <option value="Balanced" selected>Balanced (Default, 0.75x)</option>
+              <option value="Quality">Quality (1.0x SMAA, no bloom)</option>
+              <option value="Low">Low (Fast / Shadowless)</option>
+              <option value="High" id="opt-high-preset" hidden disabled>High (needs stronger GPU)</option>
+            </select>
+          </label>
+          <label class="checkbox-row">
+            <input id="chk-unlock-high" type="checkbox" />
+            <span>Unlock High preset (needs stronger GPU)</span>
+          </label>
+          <div id="preset-warning" class="small-warn hidden"></div>
+        </section>
+
+        <section class="panel-section panel-body-item">
+          <h2>Quick Scene Lighting &amp; Devices</h2>
+          <div class="btn-row">
+            <button id="btn-day" type="button" class="quick-btn">Day (10:00)</button>
+            <button id="btn-night" type="button" class="quick-btn">Night (22:30)</button>
+          </div>
+          <div id="device-controls" class="btn-grid-2">
+            <button id="btn-lamp" type="button" class="toggle-btn active">Lamp: ON</button>
+            <button id="btn-fan" type="button" class="toggle-btn">Fan: OFF</button>
+            <button id="btn-tv" type="button" class="toggle-btn">TV: OFF</button>
+            <button id="btn-ac" type="button" class="toggle-btn">AC: Shut</button>
+            <button id="btn-curtains" type="button" class="toggle-btn active">Curtains: Open</button>
+            <button id="btn-lock" type="button" class="toggle-btn active">Lock: Locked</button>
+          </div>
+        </section>
+
+        <section class="panel-section panel-body-item" id="telemetry-section">
+          <h2>Cue Reliability &amp; Session Log</h2>
+          <div class="counters-grid">
+            <div>Presses: <strong id="stat-presses">0/25 (0)</strong></div>
+            <div>Wrong: <strong id="stat-wrong">0</strong> | Undo: <strong id="stat-undone">0</strong></div>
+            <div>Completed Ep: <strong id="stat-completed">0/0</strong></div>
+          </div>
+          <div id="cue-bars-wrap" class="cue-bars-wrap" aria-label="Learned cue reliability bars"></div>
+          <div class="subhead-row">
+            <span>Undo History</span>
+            <span>Latest 5</span>
+          </div>
+          <ul id="undo-history-list" class="compact-log-list">
+            <li class="small-muted">No undo events yet.</li>
+          </ul>
+          <div class="subhead-row">
+            <span>Session Log</span>
+            <button id="btn-export-csv" type="button" class="mini-btn" title="Download CSV (never writes to results/)">Export CSV</button>
+          </div>
+          <ul id="session-log-list" class="compact-log-list">
+            <li class="small-muted">No MI presses recorded yet.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <div id="comparison-modal" class="comparison-modal hidden" role="dialog" aria-labelledby="cmp-title">
+        <div class="comparison-card">
+          <header class="cmp-header">
+            <div>
+              <h2 id="cmp-title">5-Strategy Context Ranking Comparison</h2>
+              <div class="cmp-badges">
+                <span id="cmp-demo-label" class="demo-runs-badge">demo runs, not paper results</span>
+                <span class="small-muted">Simulated decoder and households. Not a real BCI. No patient data.</span>
+              </div>
+            </div>
+            <button id="btn-close-comparison" type="button" class="mini-btn">Close</button>
+          </header>
+
+          <div class="cmp-controls">
+            <label class="field">
+              <span>Scenario</span>
+              <select id="cmp-scenario">
+                <option value="stationary_heterogeneous" selected>stationary_heterogeneous</option>
+                <option value="abrupt_drift">abrupt_drift</option>
+                <option value="gradual_drift">gradual_drift</option>
+                <option value="misleading_cues">misleading_cues</option>
+                <option value="uniform_cues">uniform_cues</option>
+                <option value="very_noisy_home">very_noisy_home</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Seed</span>
+              <input id="cmp-seed" type="number" min="1" max="999999" value="42" />
+            </label>
+            <label class="field">
+              <span>Episodes</span>
+              <input id="cmp-episodes" type="number" min="5" max="100" value="30" />
+            </label>
+            <button id="btn-run-comparison" type="button" class="toggle-btn active" style="align-self: flex-end">Run Comparison</button>
+          </div>
+
+          <div id="cmp-status" class="small-muted">Uses batch evaluate_subject_on_household via local FastAPI (demo runs, not paper results).</div>
+
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Mean Presses</th>
+                <th>Wrong Exec.</th>
+                <th>Completion</th>
+                <th>Mean Rank</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-table-body">
+              <tr><td colspan="5" class="small-muted">Click "Run Comparison" to run all 5 strategies on the same household &amp; seed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
