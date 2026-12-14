@@ -274,3 +274,46 @@ def test_wrong_command_undo_and_macros_update_device_visuals():
     assert r_after.status_code == 200
     assert r_after.json()["device_visuals"]["fan_on"] is True
 
+
+def test_assets_status_and_release_zip_packager(tmp_path):
+    """Missing built assets report clear instructions; complete assets package into release zip."""
+    import zipfile
+    from demo.backend.config import REQUIRED_RUNTIME_ASSETS, check_runtime_assets
+    from demo.blender.package_assets import build_release_zip
+
+    # 1. Missing assets case -> ready=False with actionable instructions
+    empty_assets = tmp_path / "empty_assets"
+    empty_assets.mkdir()
+    bad_client = TestClient(create_app(asset_root=empty_assets))
+    r_miss = bad_client.get("/api/assets_status")
+    assert r_miss.status_code == 200
+    miss_data = r_miss.json()
+    assert miss_data["ready"] is False
+    assert miss_data["missing_count"] == len(REQUIRED_RUNTIME_ASSETS) == 21
+    assert any("bci-demo-assets-v1.zip" in ln for ln in miss_data["instructions"])
+    assert bad_client.get("/api/health").json()["assets_ready"] is False
+
+    # 2. Complete assets case + release zip round-trip
+    populated = tmp_path / "pop_assets"
+    for idx, rel in enumerate(REQUIRED_RUNTIME_ASSETS):
+        p = populated / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(f"dummy-asset-{idx}".encode("utf-8"))
+
+    ok_client = TestClient(create_app(asset_root=populated))
+    assert ok_client.get("/api/assets_status").json()["ready"] is True
+
+    out_zip = tmp_path / "bci-demo-assets-v1.zip"
+    pkg_info = build_release_zip(asset_root=populated, out_zip=out_zip)
+    assert pkg_info["file_count"] == 21
+    assert out_zip.is_file()
+
+    extract_dir = tmp_path / "extracted_public"
+    with zipfile.ZipFile(out_zip, "r") as zf:
+        names = set(zf.namelist())
+        assert "ASSETS_LICENSE.txt" in names
+        assert "ASSETS_MANIFEST.json" in names
+        zf.extractall(extract_dir)
+    assert check_runtime_assets(asset_root=extract_dir / "assets")["ready"] is True
+
+

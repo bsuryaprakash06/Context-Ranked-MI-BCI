@@ -5,7 +5,9 @@ import { HouseSceneController } from './scene.js';
 const el = {
   canvas: document.getElementById('scene-canvas'),
   loadingOverlay: document.getElementById('loading-overlay'),
+  loadingTitle: document.getElementById('loading-title'),
   loadingStatus: document.getElementById('loading-status'),
+  loadingHelp: document.getElementById('loading-help'),
   controlPanel: document.getElementById('control-panel'),
   collapsedSummary: document.getElementById('collapsed-summary'),
   collapsedRoom: document.getElementById('collapsed-room'),
@@ -27,6 +29,7 @@ const el = {
   valAccuracy: document.getElementById('val-accuracy'),
   seedReadout: document.getElementById('seed-readout'),
   presetSelect: document.getElementById('preset-select'),
+  optQualityPreset: document.getElementById('opt-quality-preset'),
   optHighPreset: document.getElementById('opt-high-preset'),
   chkUnlockHigh: document.getElementById('chk-unlock-high'),
   presetWarning: document.getElementById('preset-warning'),
@@ -597,17 +600,67 @@ function updatePerfOverlayDom(controller) {
   setText(el.perfGt25, m.framesOver25MsCount);
 }
 
+function showMissingAssetsHelp(assetStatus, errMsg = '') {
+  if (el.loadingOverlay) {
+    el.loadingOverlay.classList.add('is-error');
+    setHidden(el.loadingOverlay, false);
+  }
+  if (el.loadingTitle) {
+    setText(el.loadingTitle, '3D Demo Assets Not Found (Cannot Render House)');
+  }
+  const missingCount = assetStatus?.missing_count ?? '?';
+  const totalReq = assetStatus?.total_required ?? 21;
+  const subTxt = assetStatus
+    ? `Missing ${missingCount} of ${totalReq} built files (GLBs, baked lightmaps, or CC0 HDRI) under ${assetStatus.active_root}. Git clones exclude binary assets (.gitignore).`
+    : `Failed to load built 3D assets (${errMsg || 'network or 404 error'}). Git clones exclude binary assets (.gitignore).`;
+  setText(el.loadingStatus, subTxt);
+
+  if (el.loadingHelp) {
+    el.loadingHelp.innerHTML = '';
+    const steps = Array.isArray(assetStatus?.instructions)
+      ? assetStatus.instructions
+      : [
+          'Option 1 (Release Zip): Download bci-demo-assets-v1.zip, extract into demo/frontend/public/, then run `npm --prefix demo/frontend run build`.',
+          'Option 2 (Rebuild in Blender 5.1+): Run `blender -b -P demo/blender/fetch_assets.py`, `build_house.py`, `build_avatar.py`, then `npm --prefix demo/frontend run build`.',
+          'Restart `python demo/run_demo.py` and reload http://127.0.0.1:8000/ (see demo/README.md).',
+        ];
+    for (const s of steps) {
+      const p = document.createElement('p');
+      p.textContent = s;
+      el.loadingHelp.appendChild(p);
+    }
+    if (Array.isArray(assetStatus?.missing) && assetStatus.missing.length > 0) {
+      const pre = document.createElement('pre');
+      const preview = assetStatus.missing.slice(0, 6).join(', ');
+      const suffix = assetStatus.missing.length > 6 ? `, ... (+${assetStatus.missing.length - 6} more)` : '';
+      pre.textContent = `Missing sample: ${preview}${suffix}`;
+      el.loadingHelp.appendChild(pre);
+    }
+    setHidden(el.loadingHelp, false);
+  }
+}
+
 async function bootstrap() {
   const params = new URLSearchParams(window.location.search);
-  const unlockParam = params.get('unlock_high') === '1' || params.get('preset')?.toLowerCase() === 'high';
+  const presetParam = (params.get('preset') || '').trim().toLowerCase();
+  const unlockParam =
+    params.get('unlock_high') === '1' ||
+    params.get('unlock_gpu') === '1' ||
+    presetParam === 'high' ||
+    presetParam === 'quality';
   if (unlockParam) {
     el.chkUnlockHigh.checked = true;
+    if (el.optQualityPreset) {
+      el.optQualityPreset.hidden = false;
+      el.optQualityPreset.disabled = false;
+    }
     el.optHighPreset.hidden = false;
     el.optHighPreset.disabled = false;
   }
 
   const initialPreset = resolveInitialPreset();
-  el.presetSelect.value = unlockParam || initialPreset !== 'High' ? initialPreset : 'Balanced';
+  const isGpuPreset = initialPreset === 'High' || initialPreset === 'Quality';
+  el.presetSelect.value = unlockParam || !isGpuPreset ? initialPreset : 'Balanced';
 
   const hourParam = params.get('hour');
   if (hourParam !== null && !Number.isNaN(parseFloat(hourParam))) {
@@ -652,9 +705,9 @@ async function bootstrap() {
     setHidden(el.proximityPrompt, false);
     setText(el.proximityText, `Move closer (< 2.8 m) to use ${dev.label} (now ${dist.toFixed(1)} m)`);
   };
-  controller.onAutoDisableHigh = (fpsVal) => {
+  controller.onAutoDisableHigh = (fpsVal, disabledPreset = 'High') => {
     el.presetSelect.value = 'Balanced';
-    setText(el.presetWarning, `High preset auto-disabled (${fpsVal.toFixed(1)} fps < 35 fps); switched to Balanced.`);
+    setText(el.presetWarning, `${disabledPreset} preset auto-disabled (${fpsVal.toFixed(1)} fps < 35 fps); switched to Balanced.`);
     setHidden(el.presetWarning, false);
   };
 
@@ -672,9 +725,31 @@ async function bootstrap() {
     }
   };
 
-  await controller.init((msg) => {
-    setText(el.loadingStatus, msg);
-  });
+  window.__DEMO_CTRL__ = controller;
+
+  let assetStatus = null;
+  try {
+    const aRes = await fetch('/api/assets_status');
+    if (aRes.ok) {
+      assetStatus = await aRes.json();
+      if (!assetStatus.ready) {
+        showMissingAssetsHelp(assetStatus);
+        return;
+      }
+    }
+  } catch {
+    // Allow standalone preview to try loading directly and catch below if missing
+  }
+
+  try {
+    await controller.init((msg) => {
+      setText(el.loadingStatus, msg);
+    });
+  } catch (err) {
+    showMissingAssetsHelp(assetStatus, err?.message || String(err));
+    return;
+  }
+
   setHidden(el.loadingOverlay, true);
   refreshDeviceButtons(controller);
   syncProximityUi(controller);
@@ -691,9 +766,13 @@ async function bootstrap() {
 
   el.chkUnlockHigh.addEventListener('change', () => {
     const unlocked = el.chkUnlockHigh.checked;
+    if (el.optQualityPreset) {
+      el.optQualityPreset.hidden = !unlocked;
+      el.optQualityPreset.disabled = !unlocked;
+    }
     el.optHighPreset.hidden = !unlocked;
     el.optHighPreset.disabled = !unlocked;
-    if (!unlocked && el.presetSelect.value === 'High') {
+    if (!unlocked && (el.presetSelect.value === 'High' || el.presetSelect.value === 'Quality')) {
       el.presetSelect.value = 'Balanced';
       controller.setPreset('Balanced');
     }

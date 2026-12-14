@@ -37,17 +37,28 @@ Default ranking parameters are loaded directly from [step_e_frozen_config.json](
 
 ---
 
-## 3. Single-Command Run & Reproducible Build Recipe
+## 3. Single-Command Run & Fresh-Clone Build Recipe
 
-Pre-generated GLB binaries, baked lightmaps, downloaded CC0 HDRIs/textures, `node_modules/`, `dist/`, and offline renders are excluded from Git (`.gitignore`).
+Pre-generated GLB binaries, baked lightmaps, downloaded CC0 HDRIs/textures, `node_modules/`, `dist/`, release archives, and offline renders are excluded from Git (`.gitignore`). Launching before populating assets shows an on-screen **"3D Demo Assets Not Found"** recovery guide rather than a blank screen.
 
-### Step A — Install Dependencies
+### Step A — Create Python Environment & Install Dependencies (Fresh Clone)
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\pip.exe install -r demo\requirements-demo.txt
 npm --prefix demo/frontend install
 ```
+*(Note: `demo/requirements-demo.txt` pins `numpy==2.5.5`, `fastapi==0.168.0`, `uvicorn==0.56.0`, and `playwright==1.66.0`, which matches `requirements-lock.txt` cleanly without requiring the offline EEG/PyTorch stack; `demo/backend/config.py` resolves `src/` automatically.)*
 
-### Step B — Author 3D House, Avatar & Baked Lightmaps (Blender 5.1.0)
+### Step B — Obtain or Rebuild the 3D Assets (21 Files, `CC0 1.0` + `MIT`)
+
+**Option 1 (Fastest, No Blender Required — Release Zip `bci-demo-assets-v1.zip`):**
+Download `bci-demo-assets-v1.zip` (`21,274,548` bytes; SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`) from the repository release page (or generate locally from built assets via `.\.venv\Scripts\python.exe demo\blender\package_assets.py`), extract directly into `demo/frontend/public/`, then build the frontend bundle:
+```powershell
+Expand-Archive -Path "bci-demo-assets-v1.zip" -DestinationPath "demo\frontend\public" -Force
+npm --prefix demo/frontend run build
+```
+
+**Option 2 (Rebuild From Scratch via Blender 5.1.0):**
 ```powershell
 blender -b -P demo/blender/fetch_assets.py
 blender -b -P demo/blender/build_house.py
@@ -81,8 +92,8 @@ Measured benchmarks on identical 4-room walks (`bedroom_1 -> living_room -> hall
 | Preset | Configuration | Visible Walk FPS / `avg` / `p95` / `max` | Visible `>25 ms` (Split: Transition / Random) | Decision |
 | --- | --- | --- | --- | --- |
 | **`Balanced` (Default)** | `0.75x`, `BasicShadowMap`, 2-adj cap | **`60.0 fps`** / `16.67` / **`17.1`** / `17.6 ms` | **`0 / 649` (`0.0%`)** (`0` trans, `0` random; `4` room transitions) | **Default preset** (holds `<20 ms` & `<1%` `>25 ms`) |
-| **`Quality`** | `1.0x`, `SMAAPass` only, no bloom, `BasicShadowMap`, 2-adj cap | `30.14 fps` / `33.18` / `50.2` / `166.4 ms` | `236 / 327` (`72.17%`) (`30` trans, `206` random) | Added between `Balanced` & `High` for dGPUs |
-| **`High`** | `1.0x`, `SMAAPass` + `UnrealBloomPass` + `1536` PCFSoft shadows | Unlocked behind checkbox (`auto-disables < 35 fps`) | — | Hidden unless unlocked (`needs stronger GPU`) |
+| **`Quality`** | `1.0x`, `SMAAPass` only, no bloom, `BasicShadowMap`, 2-adj cap | `30.14 fps` / `33.18` / `50.2` / `166.4 ms` | `236 / 327` (`72.17%`) (`30` trans, `206` random) | Behind unlock toggle + auto-disables `< 35 fps` (`needs stronger GPU`) |
+| **`High`** | `1.0x`, `SMAAPass` + `UnrealBloomPass` + `1536` PCFSoft shadows | Hidden until unlocked (`auto-disables < 35 fps`) | — | Behind unlock toggle (`needs stronger GPU`) |
 
 ---
 

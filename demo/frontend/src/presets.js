@@ -17,6 +17,7 @@ export const QUALITY_PRESETS = {
     bloomStrength: 0.14,
     bloomRadius: 0.25,
     bloomThreshold: 1.55,
+    autoDisableBelowFps: 35,
   },
   Quality: {
     name: 'Quality',
@@ -31,6 +32,7 @@ export const QUALITY_PRESETS = {
     bloomStrength: 0.0,
     bloomRadius: 0.0,
     bloomThreshold: 1.0,
+    autoDisableBelowFps: 35,
   },
   Balanced: {
     name: 'Balanced',

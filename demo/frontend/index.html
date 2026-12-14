@@ -17,8 +17,9 @@
       <canvas id="scene-canvas"></canvas>
       <div id="loading-overlay">
         <div class="loader-box">
-          <div class="loader-title">Loading 3D Smart-Home Environment (6 Zones)…</div>
+          <div class="loader-title" id="loading-title">Loading 3D Smart-Home Environment (6 Zones)…</div>
           <div class="loader-sub" id="loading-status">Initializing bundled Three.js + Draco…</div>
+          <div id="loading-help" class="loader-help hidden" role="status"></div>
         </div>
       </div>
 
@@ -177,14 +178,14 @@
             <span>Graphics Preset (Default: Balanced)</span>
             <select id="preset-select">
               <option value="Balanced" selected>Balanced (Default, 0.75x)</option>
-              <option value="Quality">Quality (1.0x SMAA, no bloom)</option>
               <option value="Low">Low (Fast / Shadowless)</option>
+              <option value="Quality" id="opt-quality-preset" hidden disabled>Quality (1.0x SMAA, needs stronger GPU)</option>
               <option value="High" id="opt-high-preset" hidden disabled>High (needs stronger GPU)</option>
             </select>
           </label>
           <label class="checkbox-row">
             <input id="chk-unlock-high" type="checkbox" />
-            <span>Unlock High preset (needs stronger GPU)</span>
+            <span>Unlock Quality &amp; High presets (needs stronger GPU)</span>
           </label>
           <div id="preset-warning" class="small-warn hidden"></div>
         </section>

@@ -21,6 +21,7 @@ from demo.backend.config import (
     DEMO_DIR,
     HOST,
     WORKING_TITLE,
+    check_runtime_assets,
 )
 from demo.backend.discretizer import DISCRETIZATION_SPEC
 from demo.backend.session import DemoSession, DemoStateError
@@ -80,7 +81,7 @@ class ComparisonRequest(BaseModel):
     n_episodes: int | None = None
 
 
-def create_app() -> FastAPI:
+def create_app(asset_root: Any = None) -> FastAPI:
     """Create FastAPI instance with restricted localhost CORS and single local DemoSession."""
     session = DemoSession()
 
@@ -119,12 +120,14 @@ def create_app() -> FastAPI:
 
     @application.get("/api/health")
     def health() -> dict[str, Any]:
+        asset_status = check_runtime_assets(asset_root=asset_root)
         return {
             "status": "ok",
             "working_title": WORKING_TITLE,
             "banner": BANNER_TEXT,
             "comparison_label": COMPARISON_LABEL,
             "csv_session_label": CSV_SESSION_LABEL,
+            "assets_ready": asset_status["ready"],
             "host_binding": HOST,
             "allowed_cors_origins": list(ALLOWED_CORS_ORIGINS),
             "frozen_config": {
@@ -135,6 +138,10 @@ def create_app() -> FastAPI:
             },
             "discretization_spec": DISCRETIZATION_SPEC,
         }
+
+    @application.get("/api/assets_status")
+    def assets_status() -> dict[str, Any]:
+        return check_runtime_assets(asset_root=asset_root)
 
     @application.get("/api/state")
     def get_state() -> dict[str, Any]:

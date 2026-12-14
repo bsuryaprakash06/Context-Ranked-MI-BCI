@@ -1,4 +1,5 @@
-# Demo-only Python dependencies (installed alongside locked paper environment in .venv)
+# Demo-only Python dependencies (compatible with locked paper environment in requirements-lock.txt)
+numpy==2.5.5
 fastapi==0.168.0
 uvicorn==0.56.0
 playwright==1.66.0

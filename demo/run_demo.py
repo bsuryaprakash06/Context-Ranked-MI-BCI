@@ -23,11 +23,19 @@ def main() -> None:
         )
 
     import uvicorn
-    from demo.backend.config import BANNER_TEXT, DEFAULT_PORT, HOST, WORKING_TITLE
+    from demo.backend.config import BANNER_TEXT, DEFAULT_PORT, HOST, WORKING_TITLE, check_runtime_assets
 
+    assets = check_runtime_assets()
     port = int(os.environ.get("BCI_DEMO_PORT", str(DEFAULT_PORT)))
     print(f"{WORKING_TITLE}")
     print(f"Banner: {BANNER_TEXT}")
+    if not assets["ready"]:
+        print(
+            f"[WARNING] Missing {assets['missing_count']}/{assets['total_required']} 3D assets under {assets['active_root']}."
+        )
+        for line in assets["instructions"]:
+            print(f"  - {line}")
+        print("The server will launch and show recovery instructions in the browser.")
     print(f"Serving local-only demo at http://{HOST}:{port}/")
     uvicorn.run("demo.backend.app:app", host=HOST, port=port, log_level="info")
 

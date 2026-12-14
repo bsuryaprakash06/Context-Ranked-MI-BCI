@@ -37,6 +37,76 @@ DEMO_DIR = PROJECT_ROOT / "demo"
 FROZEN_CONFIG_PATH = RESULTS_DIR / "step_e_frozen_config.json"
 SPLITS_PATH = RESULTS_DIR / "subject_splits.json"
 DEFAULT_DEMO_MENU_SIZE = 12
+RELEASE_ZIP_NAME = "bci-demo-assets-v1.zip"
+
+REQUIRED_RUNTIME_ASSETS: tuple[str, ...] = (
+    "avatar.glb",
+    "shared_exterior.glb",
+    "bedroom_1.glb",
+    "living_room.glb",
+    "kitchen.glb",
+    "hallway.glb",
+    "bathroom.glb",
+    "bedroom_2.glb",
+    "env/small_empty_room_3_1k.hdr",
+    "baked/lm_bedroom_day.png",
+    "baked/lm_bedroom_night.png",
+    "baked/lm_living_day.png",
+    "baked/lm_living_night.png",
+    "baked/lm_kitchen_day.png",
+    "baked/lm_kitchen_night.png",
+    "baked/lm_hallway_day.png",
+    "baked/lm_hallway_night.png",
+    "baked/lm_bathroom_day.png",
+    "baked/lm_bathroom_night.png",
+    "baked/lm_bedroom2_day.png",
+    "baked/lm_bedroom2_night.png",
+)
+
+
+def check_runtime_assets(asset_root: Path | None = None) -> dict[str, Any]:
+    """Verify whether all built 3D GLBs, baked lightmaps, and HDRI exist for rendering."""
+    dist_index = DEMO_DIR / "frontend" / "dist" / "index.html"
+    dist_assets = DEMO_DIR / "frontend" / "dist" / "assets"
+    public_assets = DEMO_DIR / "frontend" / "public" / "assets"
+
+    if asset_root is not None:
+        active_root = Path(asset_root)
+        serving_mode = "custom"
+    elif dist_index.is_file():
+        active_root = dist_assets
+        serving_mode = "dist"
+    else:
+        active_root = public_assets
+        serving_mode = "public"
+
+    missing = [rel for rel in REQUIRED_RUNTIME_ASSETS if not (active_root / rel).is_file()]
+    public_ready = all((public_assets / rel).is_file() for rel in REQUIRED_RUNTIME_ASSETS)
+    dist_ready = all((dist_assets / rel).is_file() for rel in REQUIRED_RUNTIME_ASSETS)
+
+    instructions = [
+        f"Option 1 (Release Zip): Extract {RELEASE_ZIP_NAME} into demo/frontend/public/ so assets/ matches demo/ASSETS.md, then run `npm --prefix demo/frontend run build`.",
+        "Option 2 (Rebuild locally in Blender 5.1+): Run `blender -b -P demo/blender/fetch_assets.py`, `build_house.py`, `build_avatar.py`, then `npm --prefix demo/frontend run build`.",
+        "Restart `python demo/run_demo.py` and reload http://127.0.0.1:8000/ (see demo/README.md).",
+    ]
+    if public_ready and serving_mode == "dist" and missing:
+        instructions.insert(
+            0,
+            "Assets already exist under demo/frontend/public/assets/ — run `npm --prefix demo/frontend run build` to copy them into dist/assets/.",
+        )
+
+    return {
+        "ready": len(missing) == 0,
+        "serving_mode": serving_mode,
+        "active_root": str(active_root.relative_to(PROJECT_ROOT)) if active_root.is_relative_to(PROJECT_ROOT) else str(active_root),
+        "total_required": len(REQUIRED_RUNTIME_ASSETS),
+        "missing_count": len(missing),
+        "missing": missing,
+        "public_assets_present": public_ready,
+        "dist_assets_present": dist_ready,
+        "release_zip_name": RELEASE_ZIP_NAME,
+        "instructions": instructions,
+    }
 
 # Operator physical-room -> context-engine room cue mapping.
 # Bathroom is decorative: has_devices=False and retains previous effective room cue.

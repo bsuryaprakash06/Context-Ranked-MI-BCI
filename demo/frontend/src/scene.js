@@ -1399,13 +1399,15 @@ export class HouseSceneController {
       this._updateCamera(dt);
       this._updateRoomCulling();
 
-      if (this.presetName === 'High' && this._ftCount >= 45) {
+      const minAutoFps = this.preset.autoDisableBelowFps;
+      if ((this.presetName === 'High' || this.presetName === 'Quality') && minAutoFps && this._ftCount >= 45) {
         const recentAvgMs = this._recent45AvgMs();
-        if (recentAvgMs > 1000 / 35) {
+        if (recentAvgMs > 1000 / minAutoFps) {
+          const disabledPreset = this.presetName;
           const avgFps = 1000 / recentAvgMs;
           this.setPreset('Balanced');
           if (this.onAutoDisableHigh) {
-            this.onAutoDisableHigh(avgFps);
+            this.onAutoDisableHigh(avgFps, disabledPreset);
           }
         }
       }
@@ -1428,7 +1430,10 @@ export class HouseSceneController {
 
   getPerfMetrics() {
     const count = this._ftCount;
-    const presetLabel = this.presetName === 'High' ? 'High (needs stronger GPU)' : this.presetName;
+    const presetLabel =
+      this.presetName === 'High' || this.presetName === 'Quality'
+        ? `${this.presetName} (needs stronger GPU)`
+        : this.presetName;
     const vram = this.getGpuVramStats();
     const base = {
       preset: presetLabel,

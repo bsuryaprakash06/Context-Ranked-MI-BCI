@@ -46,6 +46,7 @@ demo/assets_src/
 demo/blender/baked/
 demo/recordings/
 demo/renders/
+demo/releases/
 *.glb
 *.gltf
 *.blend1
@@ -54,3 +55,4 @@ demo/renders/
 *.ktx2
 *.mp4
 *.webm
+demo/**/*.zip

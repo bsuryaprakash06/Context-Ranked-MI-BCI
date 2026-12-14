@@ -91,23 +91,27 @@ def test_banner_in_all_modes_and_presentation(demo_page):
 
 def test_high_preset_hidden_until_unlocked_and_auto_disables(demo_page):
     page, _ = demo_page
+    assert page.locator("#opt-quality-preset").is_disabled()
     assert page.locator("#opt-high-preset").is_disabled()
     assert not page.locator("#chk-unlock-high").is_checked()
     page.check("#chk-unlock-high")
+    assert not page.locator("#opt-quality-preset").is_disabled()
     assert not page.locator("#opt-high-preset").is_disabled()
 
-    # Select High, inject 45 slow frame samples (< 35 fps threshold), wait for rAF auto-fallback
-    page.select_option("#preset-select", "High")
-    page.wait_for_timeout(120)
-    page.evaluate(
-        "() => { window.__DEMO_CTRL__.frameTimesMs = Array.from({ length: 45 }, () => 40.0); }"
-    )
-    page.wait_for_timeout(200)
-    assert page.locator("#preset-select").input_value() == "Balanced"
-    assert page.locator("#preset-warning").is_visible()
-    assert "auto-disabled" in page.locator("#preset-warning").inner_text().lower()
+    for preset_name in ("Quality", "High"):
+        page.select_option("#preset-select", preset_name)
+        page.wait_for_timeout(120)
+        page.evaluate(
+            "() => { window.__DEMO_CTRL__.frameTimesMs = Array.from({ length: 45 }, () => 40.0); }"
+        )
+        page.wait_for_timeout(200)
+        assert page.locator("#preset-select").input_value() == "Balanced"
+        assert page.locator("#preset-warning").is_visible()
+        warn = page.locator("#preset-warning").inner_text().lower()
+        assert preset_name.lower() in warn and "auto-disabled" in warn
 
     page.uncheck("#chk-unlock-high")
+    assert page.locator("#opt-quality-preset").is_disabled()
     assert page.locator("#opt-high-preset").is_disabled()
 
 
@@ -409,10 +413,41 @@ def test_step7_comparison_modal_runs_5_strategies_with_label(demo_page):
     table_text = page.locator("#cmp-table-body").inner_text()
     for expected in ("Fixed Menu", "Device State Only", "Fixed Equal Weights", "Learned Multi-Cue", "Oracle"):
         assert expected in table_text
+    assert page.locator("#opt-quality-preset").is_disabled()
     assert page.locator("#opt-high-preset").is_disabled()
     assert "Quality" in page.locator("#preset-select").inner_text()
 
     page.click("#btn-close-comparison")
     page.wait_for_timeout(120)
     assert not page.locator("#comparison-modal").is_visible()
+
+
+def test_missing_assets_shows_clear_recovery_message(demo_page):
+    """When built GLB/lightmap/HDRI assets are absent, show instructions instead of a blank screen."""
+    page, _ = demo_page
+    err_page = page.context.new_page()
+    err_list: list[str] = []
+    err_page.on("pageerror", lambda e: err_list.append(str(e)))
+    err_page.on("console", lambda m: err_list.append(m.text) if m.type == "error" else None)
+
+    def _mock_missing(route):
+        route.fulfill(
+            status=200,
+            content_type="application/json",
+            body='{"ready":false,"active_root":"demo/frontend/dist/assets","total_required":21,"missing_count":21,"missing":["avatar.glb","bedroom_1.glb"],"instructions":["Extract bci-demo-assets-v1.zip into demo/frontend/public/ and rebuild.","Or rebuild locally in Blender 5.1+."]}',
+        )
+
+    err_page.route("**/api/assets_status", _mock_missing)
+    err_page.goto(f"{BASE_URL}/", wait_until="domcontentloaded")
+    err_page.wait_for_selector("#loading-help:not(.hidden)", timeout=15000)
+
+    assert err_page.locator("#simulation-banner").is_visible()
+    assert err_page.locator("#loading-overlay").is_visible()
+    assert "3D Demo Assets Not Found" in err_page.locator("#loading-title").inner_text()
+    help_txt = err_page.locator("#loading-help").inner_text()
+    assert "bci-demo-assets-v1.zip" in help_txt
+    assert "Blender" in help_txt
+    assert err_list == []
+    err_page.close()
+
 
