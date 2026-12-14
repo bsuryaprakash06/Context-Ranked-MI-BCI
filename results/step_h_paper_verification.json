@@ -5,7 +5,7 @@
   "missing": [],
   "unmatched_decimals_in_tex": [],
   "ngram_n": 8,
-  "ngram_files_checked": 24,
+  "ngram_files_checked": 27,
   "ngram_max_overlap": 0,
   "ngram_details": [
     {
@@ -79,6 +79,11 @@
       "sample": ""
     },
     {
+      "file": "results\\literature_sources\\texts\\miralles2015_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
       "file": "results\\literature_sources\\texts\\muraoka2024.txt",
       "overlap_8grams": 0,
       "sample": ""
@@ -90,6 +95,16 @@
     },
     {
       "file": "results\\literature_sources\\texts\\pedregosa2011_sklearn.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\perdikis2014_full.txt",
+      "overlap_8grams": 0,
+      "sample": ""
+    },
+    {
+      "file": "results\\literature_sources\\texts\\saeedi2013_full.txt",
       "overlap_8grams": 0,
       "sample": ""
     },
