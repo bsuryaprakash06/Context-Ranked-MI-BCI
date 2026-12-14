@@ -52,11 +52,16 @@ npm --prefix demo/frontend install
 ### Step B — Obtain or Rebuild the 3D Assets (21 Files, `CC0 1.0` + `MIT`)
 
 **Option 1 (Fastest, No Blender Required — Release Zip `bci-demo-assets-v1.zip`):**
-Download `bci-demo-assets-v1.zip` (`21,274,548` bytes; SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`) from the repository release page (or generate locally from built assets via `.\.venv\Scripts\python.exe demo\blender\package_assets.py`), extract directly into `demo/frontend/public/`, then build the frontend bundle:
+Download `bci-demo-assets-v1.zip` (`21,274,548` bytes; SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`) from the GitHub release page:
+- **Release URL:** <https://github.com/bsuryaprakash06/Context-Ranked-MI-BCI/releases/tag/demo-assets-v1>
+- **Private-repo sign-in required:** Because the repository is private, you must download `bci-demo-assets-v1.zip` while **signed in** to GitHub with collaborator access — either through a signed-in browser at the release URL above, or via `gh release download`:
 ```powershell
+gh release download demo-assets-v1 --repo bsuryaprakash06/Context-Ranked-MI-BCI --pattern bci-demo-assets-v1.zip
+Get-FileHash bci-demo-assets-v1.zip -Algorithm SHA256
 Expand-Archive -Path "bci-demo-assets-v1.zip" -DestinationPath "demo\frontend\public" -Force
 npm --prefix demo/frontend run build
 ```
+*(Or package locally from already-built files via `.\.venv\Scripts\python.exe demo\blender\package_assets.py`.)*
 
 **Option 2 (Rebuild From Scratch via Blender 5.1.0):**
 ```powershell
