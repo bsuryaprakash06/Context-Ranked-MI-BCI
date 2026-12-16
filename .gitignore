@@ -56,3 +56,6 @@ demo/releases/
 *.mp4
 *.webm
 demo/**/*.zip
+
+# Local-only AI instructions (keep locally, do not track)
+CLAUDE.md
