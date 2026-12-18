@@ -1,6 +1,6 @@
 # Related Work & Verified Literature Survey (`Step D`)
 
-All sources listed here were checked via DOI CSL-JSON, OpenAlex, CrossRef, arXiv, PubMed Central (PMC), JMLR, or institutional repositories (EPFL Infoscience) recorded under [verified_sources.json](results/literature_sources/verified_sources.json) and [extra_verified.json](results/literature_sources/extra_verified.json); downloaded open-access full texts are cached under `results/literature_sources/texts/`. Where publisher full text is paywalled (`navarro2011`, `perdikis2016`, `zhong2020`, `zhuang2020`), descriptions are restricted to verified abstracts and bibliographic metadata. No `"first"` claims are made.
+All sources listed here were checked via DOI CSL-JSON, OpenAlex, CrossRef, arXiv, PubMed Central (PMC), JMLR, or institutional repositories (EPFL Infoscience) and recorded in [results/literature_verification.csv](results/literature_verification.csv) (raw local JSONs `verified_sources.json` / `extra_verified.json` and downloaded open-access full-text caches under `results/literature_sources/texts/` are excluded from Git and can be regenerated locally via `scripts/03_fetch_and_verify_literature.py` and `scripts/03b_extract_oa_fulltexts.py`). Where publisher full text is paywalled (`navarro2011`, `perdikis2016`, `zhong2020`, `zhuang2020`), descriptions are restricted to verified abstracts and bibliographic metadata. No `"first"` claims are made.
 
 ---
 
@@ -49,7 +49,7 @@ Non-invasive EEG interfaces for domestic appliance control span visual evoked po
 ---
 
 ## 7. Verified Dataset, Decoder, and Software Citations (Rule 6)
-All required dataset, algorithmic, and software citations verified in [verified_sources.json](results/literature_sources/verified_sources.json) and [extra_verified.json](results/literature_sources/extra_verified.json):
+All required dataset, algorithmic, and software citations verified in [results/literature_verification.csv](results/literature_verification.csv):
 - **BCI2000 (EEGMMIDB acquisition):** Schalk et al. (2004), *IEEE Trans. Biomed. Eng.* `51(6):1034-1043`, DOI `10.1109/TBME.2004.827072`.
 - **PhysioBank / PhysioNet:** Goldberger et al. (2000), *Circulation* `101(23):E215-E220`, DOI `10.1161/01.CIR.101.23.e215`.
 - **Common Spatial Patterns (CSP):** Blankertz et al. (2008), *IEEE Signal Process. Mag.* `25(1):41-56`, DOI `10.1109/MSP.2008.4408441`.

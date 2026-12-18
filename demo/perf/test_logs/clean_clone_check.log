@@ -1,0 +1,6 @@
+=== Clean-Clone Verification on Public Snapshot ===
+1. Pre-assets build: PASS (exit 0)
+2. Pre-assets launch (/api/assets_status): ready=False, missing_count=21, title='3D Demo Assets Not Found (Cannot Render House)', instructions_visible=True, banner_visible=True, console_errors=0
+3. Release zip SHA-256 verified: 9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c
+4. Post-assets launch (/api/assets_status): ready=True, missing_count=0, default_preset=Balanced, quality_disabled=True, high_disabled=True, canvas=1920x1046, banner_visible=True, console_errors=0
+Result: Clean-clone check PASSED

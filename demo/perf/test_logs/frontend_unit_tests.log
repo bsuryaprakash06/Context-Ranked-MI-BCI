@@ -1,0 +1,23 @@
+$ C:\Program Files\nodejs\npm.CMD --prefix demo/frontend test
+[Note: local machine paths normalized to <PUBLIC_REPO>/<DEV_REPO>]
+--- STDOUT ---
+
+> mi-smart-home-demo-frontend@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ lamp fade reversing mid-animation continues monotonically from current pose with no jumps (1.1778ms)
+✔ ceiling fan inertia reversing spin-up -> spin-down -> spin-up stays C1 continuous (0.9135ms)
+✔ curtains, AC louvres, TV, and door lock continue smoothly when reversed mid-motion (0.321ms)
+✔ backend wrong command, undo, dim/comfort levels, and macros reflect across rooms (0.5475ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.1751
+
+--- STDERR ---
+
+EXIT CODE: 0

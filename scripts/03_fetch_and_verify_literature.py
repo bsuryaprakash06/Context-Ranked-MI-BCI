@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -13,9 +14,19 @@ import requests
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = PROJECT_ROOT / "results" / "literature_sources"
 
-HEADERS = {
-    "User-Agent": "BCI-Study-Verifier/1.0 (Saveetha Engineering College; mailto:you@example.com)"
-}
+def _build_headers() -> dict[str, str]:
+    contact_email = os.environ.get("CONTACT_EMAIL", "").strip()
+    if not contact_email:
+        raise RuntimeError(
+            "CONTACT_EMAIL environment variable must be set before running literature verification requests "
+            "(no default is provided)."
+        )
+    return {
+        "User-Agent": f"BCI-Study-Verifier/1.0 (Saveetha Engineering College; mailto:{contact_email})"
+    }
+
+
+HEADERS: dict[str, str] = {}
 
 DOIS = [
     ("kosmyna2016", "10.3389/fnhum.2016.00416"),
@@ -213,6 +224,8 @@ def fetch_pedregosa_sklearn() -> dict:
 
 
 def main() -> int:
+    HEADERS.clear()
+    HEADERS.update(_build_headers())
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     texts_dir = OUT_DIR / "texts"
     texts_dir.mkdir(parents=True, exist_ok=True)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import requests
@@ -13,9 +14,19 @@ LIT_DIR = PROJECT_ROOT / "results" / "literature_sources"
 TEXT_DIR = LIT_DIR / "texts"
 PDF_DIR = LIT_DIR / "pdfs"
 
-HEADERS = {
-    "User-Agent": "BCI-Study-Verifier/1.0 (Saveetha Engineering College; mailto:you@example.com)"
-}
+def _build_headers() -> dict[str, str]:
+    contact_email = os.environ.get("CONTACT_EMAIL", "").strip()
+    if not contact_email:
+        raise RuntimeError(
+            "CONTACT_EMAIL environment variable must be set before running literature full-text extraction "
+            "(no default is provided)."
+        )
+    return {
+        "User-Agent": f"BCI-Study-Verifier/1.0 (Saveetha Engineering College; mailto:{contact_email})"
+    }
+
+
+HEADERS: dict[str, str] = {}
 
 OA_PDF_URLS = {
     "kosmyna2016": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00416/pdf",
@@ -30,6 +41,8 @@ OA_PDF_URLS = {
 
 
 def main() -> int:
+    HEADERS.clear()
+    HEADERS.update(_build_headers())
     TEXT_DIR.mkdir(parents=True, exist_ok=True)
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     data = json.loads((LIT_DIR / "verified_sources.json").read_text(encoding="utf-8"))

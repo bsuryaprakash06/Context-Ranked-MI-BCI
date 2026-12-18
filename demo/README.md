@@ -47,7 +47,7 @@ python -m venv .venv
 .\.venv\Scripts\pip.exe install -r demo\requirements-demo.txt
 npm --prefix demo/frontend install
 ```
-*(Note: `demo/requirements-demo.txt` pins `numpy==2.5.5`, `fastapi==0.168.0`, `uvicorn==0.56.0`, and `playwright==1.66.0`, which matches `requirements-lock.txt` cleanly without requiring the offline EEG/PyTorch stack; `demo/backend/config.py` resolves `src/` automatically.)*
+*(Note: `demo/requirements-demo.txt` pins `numpy==2.5.5`, `fastapi==0.168.0`, `uvicorn==0.56.0`, and `playwright==1.66.0`; only `numpy==2.5.5` is shared with the root `requirements-lock.txt`, so the interactive demo avoids needing the offline EEG/PyTorch stack. `demo/backend/config.py` resolves `src/` automatically.)*
 
 ### Step B — Obtain or Rebuild the 3D Assets (21 Files, `CC0 1.0` + `MIT`)
 

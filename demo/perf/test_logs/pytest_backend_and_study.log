@@ -1,0 +1,46 @@
+$ <DEV_REPO>\.venv\Scripts\pytest.exe -v demo/tests tests
+[Note: local machine paths normalized to <PUBLIC_REPO>/<DEV_REPO>]
+--- STDOUT ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <DEV_REPO>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <PUBLIC_REPO>
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 24 items
+
+demo/tests/test_backend_api.py::test_frozen_config_loaded_instead_of_engine_defaults PASSED [  4%]
+demo/tests/test_backend_api.py::test_slider_to_cue_discretization_boundaries PASSED [  8%]
+demo/tests/test_backend_api.py::test_api_rank_press_undo_reset_and_room_mapping PASSED [ 12%]
+demo/tests/test_backend_api.py::test_mode_guards_and_comparison_label PASSED [ 16%]
+demo/tests/test_backend_api.py::test_local_binding_and_restricted_cors PASSED [ 20%]
+demo/tests/test_backend_api.py::test_wrong_command_undo_and_macros_update_device_visuals PASSED [ 25%]
+demo/tests/test_backend_api.py::test_assets_status_and_release_zip_packager PASSED [ 29%]
+demo/tests/test_parity.py::test_single_episode_interactive_button_parity_with_navigate_menu_episode PASSED [ 33%]
+demo/tests/test_parity.py::test_multi_episode_interactive_parity_across_5_strategies_and_3_seeds PASSED [ 37%]
+demo/tests/test_parity.py::test_empirical_counts_smoothing_parity_alpha_025 PASSED [ 41%]
+demo/tests/test_parity.py::test_comparison_endpoint_parity_with_batch_evaluator PASSED [ 45%]
+demo/tests/test_parity.py::test_dev_subjects_forbidden_in_session_cm_loader PASSED [ 50%]
+demo/tests/test_safety_and_banner.py::test_demo_never_writes_to_results_dir PASSED [ 54%]
+demo/tests/test_safety_and_banner.py::test_permanent_banner_text_present_in_page_and_api PASSED [ 58%]
+tests/test_context_engine.py::test_household_scenarios_and_negative_misleading_cues PASSED [ 62%]
+tests/test_context_engine.py::test_menu_navigation_perfect_and_error_undo PASSED [ 66%]
+tests/test_context_engine.py::test_learned_multi_cue_beats_equal_in_misleading_and_skips_uncompleted PASSED [ 70%]
+tests/test_context_engine.py::test_oof_cm_smoothing_and_bootstrap_validity PASSED [ 75%]
+tests/test_cross_subject_smoke.py::test_cross_subject_smoke PASSED       [ 79%]
+tests/test_data_audit.py::test_missing_run_reported_cleanly PASSED       [ 83%]
+tests/test_data_audit.py::test_saved_step_b_audit_and_split_integrity PASSED [ 87%]
+tests/test_decoders_smoke.py::test_all_three_decoders_smoke PASSED       [ 91%]
+tests/test_metrics_and_splits.py::test_loro_splits_disjoint_and_exhaustive PASSED [ 95%]
+tests/test_metrics_and_splits.py::test_calibration_and_stats_functions PASSED [100%]
+
+============================== warnings summary ===============================
+..\BCI\.venv\Lib\site-packages\fastapi\testclient.py:1
+  <DEV_REPO>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 24 passed, 1 warning in 77.78s (0:01:17) ===================
+
+--- STDERR ---
+
+EXIT CODE: 0

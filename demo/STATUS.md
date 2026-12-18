@@ -50,27 +50,31 @@ Metrics recorded verbatim in [offline_render_report.json](perf/offline_render_re
 
 ## 3. Automated Tests Run & Exact Outputs
 
-1. **Frontend Fake-Clock Animation Physics & Backend State Sync (Sandbox):**
+1. **Frontend Fake-Clock Animation Physics & Backend State Sync (Public Tree Re-run):**
    - Command: `npm --prefix demo/frontend test` (`node --test tests/*.test.mjs`)
-   - Result: **4 passed, 0 failed** (`lamp fade monotonic reversal`, `ceiling fan inertia C1 continuity`, `curtains/AC/TV/lock mid-motion reversal`, `wrong command, undo, dim/comfort, macros across rooms`).
-2. **Backend API, Frozen Step E Parity, Asset Status/Zip, Results Write-Barrier & Paper Suite (Sandbox):**
-   - Command: `.\.venv\Scripts\pytest.exe -v demo\tests\ tests\`
-   - Result: **24 passed, 0 failed** (`1` pre-existing `StarletteDeprecationWarning`; includes `/api/assets_status` & `build_release_zip` packager round-trip, 3-seed parity vs `navigate_menu_episode`, 5-strategy parity vs `evaluate_subject_on_household`, CSV header/columns, CORS/`127.0.0.1` binding, Dev-subject guard, and SHA-256 `results/` write-barrier check).
-3. **Live Browser UI & Interaction Suite (Microsoft Edge, Outside Sandbox):**
-   - Command: `.\.venv\Scripts\pytest.exe -v demo\perf\test_step4_browser_ui.py`
-   - Result: **8 passed, 0 failed** (covers permanent banner across modes + presentation mode, `Quality` + `High` hidden until unlocked and auto-disabling `< 35 fps`, decorative Bathroom rule, proximity/click/MI buttons, wrong-command undo/macros + `"Intended: X, Executed: Y"`, 7 cue bars + CSV header, 5-strategy comparison modal, and missing-assets recovery overlay).
-4. **Smoothness & Preset Comparison Benchmark (Microsoft Edge, Outside Sandbox):**
+   - Result: **4 passed, 0 failed** (`134.2 ms`; `lamp fade monotonic reversal`, `ceiling fan inertia C1 continuity`, `curtains/AC/TV/lock mid-motion reversal`, `wrong command, undo, dim/comfort, macros across rooms`).
+   - Saved Log: [frontend_unit_tests.log](perf/test_logs/frontend_unit_tests.log)
+2. **Backend API, Frozen Step E Parity, Asset Status/Zip, Results Write-Barrier & Paper Suite (Public Tree Re-run):**
+   - Command: `.\.venv\Scripts\pytest.exe -v demo/tests tests`
+   - Result: **24 passed, 0 failed** in `77.78 s` (`1` pre-existing `StarletteDeprecationWarning`; includes `/api/assets_status` & `build_release_zip` packager round-trip, 3-seed parity vs `navigate_menu_episode`, 5-strategy parity vs `evaluate_subject_on_household`, CSV header/columns, CORS/`127.0.0.1` binding, Dev-subject guard, and SHA-256 `results/` write-barrier check).
+   - Saved Log: [pytest_backend_and_study.log](perf/test_logs/pytest_backend_and_study.log)
+3. **Live Browser UI & Interaction Suite (Microsoft Edge, Public Tree Re-run):**
+   - Command: `.\.venv\Scripts\pytest.exe -v demo/perf/test_step4_browser_ui.py`
+   - Result: **8 passed, 0 failed** in `32.74 s` (covers permanent banner across modes + presentation mode, `Quality` + `High` hidden until unlocked and auto-disabling `< 35 fps`, decorative Bathroom rule, proximity/click/MI buttons, wrong-command undo/macros + `"Intended: X, Executed: Y"`, 7 cue bars + CSV header, 5-strategy comparison modal, and missing-assets recovery overlay).
+   - Saved Log: [edge_browser_ui_tests.log](perf/test_logs/edge_browser_ui_tests.log)
+4. **Smoothness & Preset Comparison Benchmark (Microsoft Edge):**
    - Command: `.\.venv\Scripts\python.exe demo\perf\measure_step6.py`
    - Result: **Exit 0**, outputs saved to [step6_presets_perf.json](perf/step6_presets_perf.json).
-5. **Fresh-Clone End-to-End Verification (Clean `git clone` in Temp Dir Following `demo/README.md` Only):**
-   - Pre-assets launch (`python demo/run_demo.py`): logged missing 21/21 asset warning cleanly and browser displayed `"3D Demo Assets Not Found (Cannot Render House)"`, zip/Blender recovery steps, and permanent banner with `0` console/page errors.
-   - Post-release-zip launch (`Expand-Archive` `bci-demo-assets-v1.zip` -> `npm --prefix demo/frontend run build` -> `python demo/run_demo.py`): `/api/assets_status` returned `ready=true, missing_count=0`; 6-zone scene loaded cleanly (`12,524` triangles, `53` draw calls, `Balanced` default, `Quality` & `High` disabled, banner visible, `0` console/page errors).
+5. **Fresh-Clone End-to-End Verification (Public Tree Following `demo/README.md`):**
+   - Pre-assets launch (`/api/assets_status` + Edge): `ready=False`, `missing_count=21`; browser displayed `"3D Demo Assets Not Found (Cannot Render House)"`, recovery instructions, and permanent banner with `0` console/page errors.
+   - Post-release-zip launch (verified SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`, extracted `bci-demo-assets-v1.zip`, `npm --prefix demo/frontend run build`): `/api/assets_status` returned `ready=True`, `missing_count=0`; `1920x1046` WebGL canvas loaded cleanly (`default_preset=Balanced`, `Quality` & `High` disabled, banner visible, `0` console/page errors).
+   - Saved Log: [clean_clone_check.log](perf/test_logs/clean_clone_check.log)
 
 ---
 
 ## 4. Open Risks
 
-1. **Presenter Laptop Verification & On-Battery Performance Pending:** All real-time WebGL measurements ran plugged in (`Windows Overlay: Best performance`) on `13th Gen Intel Core i5-1335U` / Iris Xe. Target presenting laptop specs (`TODO` in `DEMO_RULES.md`) and on-battery thermal throttling must be verified on the presenter's machine before demo day (use watermarked `walkthrough_1080p_30fps.mp4` as offline fallback if needed).
+1. **Presenter Laptop Verification & On-Battery Performance Pending:** All real-time WebGL measurements ran plugged in (`Windows Overlay: Best performance`) on `13th Gen Intel Core i5-1335U` / Iris Xe. Target presenting laptop specs are not yet measured on a presentation machine, and on-battery thermal throttling must be verified on the presenter's machine before demo day (use watermarked `walkthrough_1080p_30fps.mp4` as offline fallback if needed).
 2. **`Quality` / `High` Presets Require Stronger GPU:** `Quality` (`1.0x SMAA only`, measured `30.14 fps` / `p95 = 50.2 ms`) and `High` (`1.0x`, bloom, SMAA, `1536` PCFSoft shadows) do not hold `60 fps` on the Iris Xe iGPU baseline and are hidden behind the `"needs stronger GPU"` toggle with automatic `< 35 fps` fallback to **`Balanced`** (`0.75x`, `BasicShadowMap`, 2-adjacent-room cap).
-3. **Local Commits Held Unpushed & GitHub Release Upload Pending:** Steps 6–8 were included in pushed `d8b84d1`; post-Step-8 GPU-gate & fresh-clone updates were committed locally without pushing, and `demo/releases/bci-demo-assets-v1.zip` must be uploaded as a GitHub Release artifact (or rebuilt via Blender) for remote fresh clones.
+3. **Runtime Assets Hosted Externally (Not Tracked in Git):** `bci-demo-assets-v1.zip` (SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`) is published on the `demo-assets-v1` release tag of the team's private development repository (requiring repository collaborator sign-in via browser or `gh release download`); open-source users without access to that release can rebuild the identical GLBs/lightmaps locally from the committed Blender scripts (`demo/blender/`).
 4. **Fresh Clone Asset Step Required:** `demo/blender/baked/*.png`, `demo/frontend/public/assets/*.glb`, `demo/assets_src/`, `demo/releases/`, `demo/renders/`, `node_modules/`, and `demo/frontend/dist/` are Git-ignored and must be extracted from `bci-demo-assets-v1.zip` or rebuilt before launching `demo/run_demo.py`.
