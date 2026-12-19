@@ -15,7 +15,7 @@
 - **Out-of-Scope Extensions (Not Built):** Hierarchical menu trees, Error-Related Potentials (ErrP), hybrid inputs (gaze/EMG), additional neural architectures, or pretrained EEG foundation models.
 
 ## 4. Open Risks & Documented Deviations
-1. **Protocol Deviation on Cross-Subject `EEGNet`:** Due to >3 h CPU runtime and multiprocessing deadlock on Windows, cross-subject `EEGNet` ran under `8`-fold Leave-4-Subjects-Out (`28` train / `4` target per fold + `S001` 31-subject LOSO sanity check) rather than 32-fold LOSO (`RiemTS+LR` ran full 32-fold LOSO).
+1. **Protocol Deviation on Cross-Subject `EEGNet`:** Full 32-fold LOSO (with a Windows multiprocessing deadlock) was computationally prohibitive on our CPU-only hardware, so 8-fold leave-four-subjects-out was used (`28` train / `4` target per fold + `S001` 31-subject LOSO sanity check; `RiemTS+LR` ran full 32-fold LOSO).
 2. **Conditional Simulation Scope & Cold-Start Null:** Gains in stationary heterogeneous, abrupt-drift, and misleading-cue homes arise *by simulator construction*; learning tied equal weights under gradual drift/very noisy homes and slightly hurt under uniform cues, while the Dev population cold-start prior yielded no measurable early-trial benefit (`14.776` vs `14.791` presses) and is not claimed as a contribution.
 3. **Healthy Cue-Based Offline EEG vs. Deployment:** PhysioNet EEGMMIDB uses 64-channel cue-based wet EEG from healthy subjects, splits fist vs.\ feet classes across separate run blocks (mitigated via within-block pairs), and simulated steps ignore non-stationary fatigue or inter-trial autocorrelation.
 4. **Placeholder Paper Title:** Current manuscript title is pending student/mentor team confirmation.
