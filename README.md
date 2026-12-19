@@ -18,6 +18,12 @@ Code in this repository is released under the [MIT License](LICENSE). See [CITAT
 - Third-party downloaded article PDFs/full texts, verification JSONs containing publisher abstracts, and overlap-check folders (`earlier_docs/`, `research_workspace/`, `research_gaps/`, `results/literature_sources/`). The public repository retains only the metadata-only ledger [`results/literature_verification.csv`](results/literature_verification.csv).
 - Note on manuscript files: `paper/main.tex` and `paper/main.pdf` are temporarily excluded from this public snapshot pending venue anonymity checks.
 
+## About `PLAN.md`
+[`PLAN.md`](PLAN.md) was written at project start as the pre-registered study plan and experimental protocol (hypotheses, metrics, splits, exclusion rules, simulator scenarios, and statistical tests) and is retained unmodified for provenance:
+- It refers to files and folders that are not included in this repository (`CLAUDE.md`, `tools/`, `research_workspace/`, and `earlier_docs/`).
+- It contains notes and approval-stop markers from the AI-assisted development workflow (e.g., `TODO` title note and `Step A`–`Step H` checkpoints).
+- The statement at line 123 regarding full 32-fold × 3-task cross-subject `EEGNet` LOSO runtime (`exceeds 3 h on CPU`) was an unmeasured expectation rather than a logged timing measurement; see [STATUS.md](STATUS.md) and [results/STEP_C_BENCHMARK.md](results/STEP_C_BENCHMARK.md) for the updated qualitative wording.
+
 ## Setup & Pinned Tools
 
 ### 1. Python Environment (Pinned Dependencies)
