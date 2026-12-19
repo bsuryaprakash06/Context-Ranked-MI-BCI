@@ -1,0 +1,24 @@
+$ pytest -v demo/perf/test_step4_browser_ui.py  # run 3 of 3 (condition-based waits)
+[Note: local machine paths normalized to <ARCHIVE_TREE>/<DEV_REPO>]
+--- STDOUT ---
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <DEV_REPO>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <ARCHIVE_TREE>
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 8 items
+
+demo/perf/test_step4_browser_ui.py::test_banner_in_all_modes_and_presentation PASSED [ 12%]
+demo/perf/test_step4_browser_ui.py::test_high_preset_hidden_until_unlocked_and_auto_disables PASSED [ 25%]
+demo/perf/test_step4_browser_ui.py::test_bathroom_has_no_devices_and_keeps_last_cue PASSED [ 37%]
+demo/perf/test_step4_browser_ui.py::test_ranked_panel_appears_only_near_devices_and_mi_buttons_work PASSED [ 50%]
+demo/perf/test_step4_browser_ui.py::test_step5_wrong_command_undo_and_macro_visuals PASSED [ 62%]
+demo/perf/test_step4_browser_ui.py::test_step6_cue_bars_counters_logs_and_csv_header PASSED [ 75%]
+demo/perf/test_step4_browser_ui.py::test_step7_comparison_modal_runs_5_strategies_with_label PASSED [ 87%]
+demo/perf/test_step4_browser_ui.py::test_missing_assets_shows_clear_recovery_message PASSED [100%]
+
+============================= 8 passed in 30.62s ==============================
+
+--- STDERR ---
+
+EXIT CODE: 0

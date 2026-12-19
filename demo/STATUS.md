@@ -58,10 +58,11 @@ Metrics recorded verbatim in [offline_render_report.json](perf/offline_render_re
    - Command: `.\.venv\Scripts\pytest.exe -v demo/tests tests`
    - Result: **24 passed, 0 failed** in `77.78 s` (`1` pre-existing `StarletteDeprecationWarning`; includes `/api/assets_status` & `build_release_zip` packager round-trip, 3-seed parity vs `navigate_menu_episode`, 5-strategy parity vs `evaluate_subject_on_household`, CSV header/columns, CORS/`127.0.0.1` binding, Dev-subject guard, and SHA-256 `results/` write-barrier check).
    - Saved Log: [pytest_backend_and_study.log](perf/test_logs/pytest_backend_and_study.log)
-3. **Live Browser UI & Interaction Suite (Microsoft Edge, Public Tree Re-run):**
+3. **Live Browser UI & Interaction Suite (Microsoft Edge, Condition-Based Waits):**
    - Command: `.\.venv\Scripts\pytest.exe -v demo/perf/test_step4_browser_ui.py`
-   - Result: **8 passed, 0 failed** in `32.74 s` (covers permanent banner across modes + presentation mode, `Quality` + `High` hidden until unlocked and auto-disabling `< 35 fps`, decorative Bathroom rule, proximity/click/MI buttons, wrong-command undo/macros + `"Intended: X, Executed: Y"`, 7 cue bars + CSV header, 5-strategy comparison modal, and missing-assets recovery overlay).
-   - Saved Log: [edge_browser_ui_tests.log](perf/test_logs/edge_browser_ui_tests.log)
+   - History & Fix: An earlier back-to-back loaded archive run using fixed `wait_for_timeout` sleeps scored **6 passed, 2 failed** (`59.38 s`; async races on `#mode-badge` and `#cue-room`), while a standalone rerun scored **8 passed, 0 failed** (`55.08 s`). All fixed `wait_for_timeout` calls were then replaced with condition-based Playwright waits and `/api/set_context` response synchronization.
+   - Latest 3 Consecutive Runs: **8 passed, 0 failed** on all three runs (`19.63 s`, `19.58 s`, `30.62 s`; `0` browser console/page errors; covers permanent banner across modes + presentation mode, `Quality` + `High` hidden until unlocked and auto-disabling `< 35 fps`, decorative Bathroom rule, proximity/click/MI buttons, wrong-command undo/macros + `"Intended: X, Executed: Y"`, 7 cue bars + CSV header, 5-strategy comparison modal, and missing-assets recovery overlay).
+   - Saved Logs: [edge_browser_ui_run1.log](perf/test_logs/edge_browser_ui_run1.log), [edge_browser_ui_run2.log](perf/test_logs/edge_browser_ui_run2.log), [edge_browser_ui_run3.log](perf/test_logs/edge_browser_ui_run3.log) *(prior baseline log retained at [edge_browser_ui_tests.log](perf/test_logs/edge_browser_ui_tests.log))*.
 4. **Smoothness & Preset Comparison Benchmark (Microsoft Edge):**
    - Command: `.\.venv\Scripts\python.exe demo\perf\measure_step6.py`
    - Result: **Exit 0**, outputs saved to [step6_presets_perf.json](perf/step6_presets_perf.json).
