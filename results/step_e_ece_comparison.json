@@ -1,0 +1,45 @@
+{
+  "n_bins": 10,
+  "locked_decoder": "RiemTS+LR",
+  "locked_regime": "within_subject_loro",
+  "n_dev_subjects": 32,
+  "n_test_subjects": 73,
+  "tasks": {
+    "4class": {
+      "frozen_dev_temperature": 2.323858414878142,
+      "n_test_trials_pooled": 6570,
+      "dev_pooled_ece_cal": 0.04350083699738037,
+      "dev_per_subject_mean_ece_cal": 0.13352819588956508,
+      "dev_per_subject_sd_ece_cal": 0.08608920434674427,
+      "dev_pooled_ece_raw": 0.10137484345428185,
+      "dev_per_subject_mean_ece_raw": 0.17075776227849732,
+      "test_pooled_ece_cal": 0.04179711945086233,
+      "test_per_subject_mean_ece_cal": 0.11719715688035635,
+      "test_per_subject_sd_ece_cal": 0.07265711598589757
+    },
+    "lr_2class": {
+      "frozen_dev_temperature": 1.188219697114463,
+      "n_test_trials_pooled": 3285,
+      "dev_pooled_ece_cal": 0.03966358095917142,
+      "dev_per_subject_mean_ece_cal": 0.15288554547353742,
+      "dev_per_subject_sd_ece_cal": 0.07022532678776564,
+      "dev_pooled_ece_raw": 0.036789101327658086,
+      "dev_per_subject_mean_ece_raw": 0.16108166639605373,
+      "test_pooled_ece_cal": 0.034280558478175516,
+      "test_per_subject_mean_ece_cal": 0.13743720432067905,
+      "test_per_subject_sd_ece_cal": 0.06134043120102284
+    },
+    "ff_2class": {
+      "frozen_dev_temperature": 0.8082065364217889,
+      "n_test_trials_pooled": 3285,
+      "dev_pooled_ece_cal": 0.020202020319866575,
+      "dev_per_subject_mean_ece_cal": 0.14291370998496242,
+      "dev_per_subject_sd_ece_cal": 0.05321356346017992,
+      "dev_pooled_ece_raw": 0.042258467973528495,
+      "dev_per_subject_mean_ece_raw": 0.1367104850797411,
+      "test_pooled_ece_cal": 0.032106134934889854,
+      "test_per_subject_mean_ece_cal": 0.14232060421378973,
+      "test_per_subject_sd_ece_cal": 0.06816950766818193
+    }
+  }
+}

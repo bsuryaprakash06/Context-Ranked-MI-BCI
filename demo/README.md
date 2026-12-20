@@ -16,7 +16,7 @@ Interactive 3D smart-home demonstrator wrapping the existing research context en
   - `both_fists` = Cancel / Undo (`4`)
   *(Tongue imagery was not measured in PhysioNet EEGMMIDB and is excluded.)*
 - **Avatar Walking Is Strictly an Operator Tool:** Moving with `WASD`, clicking the floor, or clicking the floor mini-map is an operator navigation aid standing in for room-level context. Walking is **never** thought-controlled.
-- **No Writes to `results/`:** Demo endpoints (`/api/reset`, `/api/set_context`, `/api/press`, `/api/run_comparison`, `/api/export_csv`) run purely in memory and never modify `results/` or `src/bci_study/`.
+- **No Writes to `results/`:** Demo endpoints (`/api/reset`, `/api/set_context`, `/api/press`, `/api/run_comparison`, `/api/export_csv`) run purely in memory and never modify `results/` or `src/bci_study/`. Fixed Menu uses the engine's alphabetical order (`AC/Fan Off` through `Temp Up`; `Sleep` is row 9 / item 10).
 - **Free-Play Mode Is Not Paper Evidence:** **Free-play mode** lets operators change context sliders and update online cue weights interactively from operator choices; exploratory Free-play sessions are **not** paper evidence.
 - **CSV & Comparison Labels:** Session CSV downloads include `seed`, `mode`, and header `# demo session, not paper results | Simulated decoder and households. Not a real BCI. No patient data.`. 5-strategy comparisons run the parity-tested batch evaluator and carry `"demo runs, not paper results"`.
 
@@ -54,7 +54,7 @@ npm --prefix demo/frontend install
 **Option 1 (Fastest, No Blender Required — Release Zip `bci-demo-assets-v1.zip`):**
 Download `bci-demo-assets-v1.zip` (`21,274,548` bytes; SHA-256 `9c773ba62f61115c35dcd6735da542faa572a376cb918c5f64bcf8c3ee939e0c`) from the GitHub release page:
 - **Release URL:** <https://github.com/bsuryaprakash06/Context-Ranked-MI-BCI/releases/tag/demo-assets-v1>
-- **Private-repo sign-in required:** Because the repository is private, you must download `bci-demo-assets-v1.zip` while **signed in** to GitHub with collaborator access — either through a signed-in browser at the release URL above, or via `gh release download`:
+- **Release Download:** Once this repository is public, `bci-demo-assets-v1.zip` can be downloaded directly from the release URL above without signing in (while the repository is still private, collaborator sign-in via browser or `gh release download` is required):
 ```powershell
 gh release download demo-assets-v1 --repo bsuryaprakash06/Context-Ranked-MI-BCI --pattern bci-demo-assets-v1.zip
 Get-FileHash bci-demo-assets-v1.zip -Algorithm SHA256

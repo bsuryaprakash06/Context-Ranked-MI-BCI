@@ -16,13 +16,18 @@ Code in this repository is released under the [MIT License](LICENSE). See [CITAT
 - Intermediate `.npz` arrays and subject-level decoder caches (`*.npz`, `results/step_c_dev_cache/`, `results/step_c_dev_cross_cache/`, `results/step_e_test_cache/`).
 - Downloaded `Tectonic` binaries (`tools/*.exe`, `tools/*.zip`, `tools/*.tar.gz`; only `tools/tectonic-version.txt` is tracked).
 - Third-party downloaded article PDFs/full texts, verification JSONs containing publisher abstracts, and overlap-check folders (`earlier_docs/`, `research_workspace/`, `research_gaps/`, `results/literature_sources/`). The public repository retains only the metadata-only ledger [`results/literature_verification.csv`](results/literature_verification.csv).
-- Note on manuscript files: `paper/main.tex` and `paper/main.pdf` are temporarily excluded from this public snapshot pending venue anonymity checks.
+- Note on manuscript files: Manuscript `.tex` and `.pdf` files are not included in this repository.
 
 ## About `PLAN.md`
-[`PLAN.md`](PLAN.md) was written at project start as the pre-registered study plan and experimental protocol (hypotheses, metrics, splits, exclusion rules, simulator scenarios, and statistical tests) and is retained unmodified for provenance:
+[`PLAN.md`](PLAN.md) was written at project start as the study plan and experimental protocol (hypotheses, metrics, splits, exclusion rules, simulator scenarios, and statistical tests; stored in this repository rather than an external registry) and is retained unmodified for provenance:
 - It refers to files and folders that are not included in this repository (`CLAUDE.md`, `tools/`, `research_workspace/`, and `earlier_docs/`).
 - It contains notes and approval-stop markers from the AI-assisted development workflow (e.g., `TODO` title note and `Step A`–`Step H` checkpoints).
 - The statement at line 123 regarding full 32-fold × 3-task cross-subject `EEGNet` LOSO runtime (`exceeds 3 h on CPU`) was an unmeasured expectation rather than a logged timing measurement; see [STATUS.md](STATUS.md) and [results/STEP_C_BENCHMARK.md](results/STEP_C_BENCHMARK.md) for the updated qualitative wording.
+
+## Implementation & Run-Provenance Notes
+- **Fixed Menu Order:** `get_commands(12)` in `src/bci_study/household_sim.py` sorts items alphabetically: `AC/Fan Off`, `AC/Fan On`, `Away`, `Comfort`, `Dim Lights`, `Lights Off`, `Lights On`, `Lock Doors`, `Media Toggle`, `Sleep`, `Temp Down`, `Temp Up` (`Sleep` is row 9 / item 10).
+- **Held-Out Script Behavior:** `scripts/05_step_e_extract_test_decoder.py` stops if `results/step_e_test_decoder_oof.npz` already exists (and asserts all `73` held-out subjects with no filtering); `scripts/06_step_e_run_test_eval.py` overwrites summary CSV/JSON files if re-run.
+- **Like-for-Like ECE Output:** `scripts/05b_compute_pooled_ece.py` writes `results/step_e_ece_comparison.json` with both pooled (`0.044` dev, `0.042` test) and per-subject mean (`0.134` dev, `0.117` test) 4-class ECE.
 
 ## Setup & Pinned Tools
 
@@ -66,6 +71,7 @@ $env:CONTACT_EMAIL = "you@example.com"
 # 4. Step E: Tune & freeze Dev parameters, then evaluate Held-Out Test (N_test=73) ONCE
 .\.venv\Scripts\python.exe scripts\04_step_e_dev_tune.py
 .\.venv\Scripts\python.exe scripts\05_step_e_extract_test_decoder.py
+.\.venv\Scripts\python.exe scripts\05b_compute_pooled_ece.py
 .\.venv\Scripts\python.exe scripts\06_step_e_run_test_eval.py
 .\.venv\Scripts\python.exe scripts\07_step_e_write_report.py
 .\.venv\Scripts\python.exe scripts\07b_compute_subject_wins.py
@@ -77,7 +83,7 @@ $env:CONTACT_EMAIL = "you@example.com"
 # .\.venv\Scripts\python.exe scripts\09_verify_paper.py
 ```
 
-*(Note on Step 3, Step 5, & `scripts/09_verify_paper.py` in this public snapshot: `03_fetch_and_verify_literature.py` regenerates local gitignored `results/literature_sources/verified_sources.json` for 25 API-verified entries and requires `CONTACT_EMAIL`, after which `03b_extract_oa_fulltexts.py` extracts open-access PDFs locally; tracked [`results/literature_verification.csv`](results/literature_verification.csv) summarizes metadata across all 29 BibTeX entries including 4 supplementary records checked offline. Because the manuscript source `paper/main.tex` and compiled `paper/main.pdf` are withheld from this public snapshot pending venue anonymity review, [`scripts/09_verify_paper.py`](scripts/09_verify_paper.py) **requires `paper/main.tex` to run** and is retained in `scripts/` for transparency rather than removed—running it without restoring `paper/main.tex` fails with `FileNotFoundError`, and running `tectonic` likewise requires `paper/main.tex`.)*
+*(Note on Step 3, Step 5, & `scripts/09_verify_paper.py` in this repository: `03_fetch_and_verify_literature.py` regenerates local gitignored `results/literature_sources/verified_sources.json` for 25 API-verified entries and requires `CONTACT_EMAIL`, after which `03b_extract_oa_fulltexts.py` extracts open-access PDFs locally; tracked [`results/literature_verification.csv`](results/literature_verification.csv) summarizes metadata across all 29 BibTeX entries including 4 supplementary records checked offline. Because manuscript `.tex` and `.pdf` files are not included in this repository, [`scripts/09_verify_paper.py`](scripts/09_verify_paper.py) **requires `paper/main.tex` to run** and is retained in `scripts/` for transparency rather than removed—running it without restoring `paper/main.tex` fails with `FileNotFoundError`, and running `tectonic` likewise requires `paper/main.tex`.)*
 
 ## Reproducing Every Paper Table and Figure Directly
 
